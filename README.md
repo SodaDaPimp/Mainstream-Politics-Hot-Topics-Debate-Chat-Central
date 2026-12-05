@@ -9,10 +9,14 @@ A mic timer and admin helper for Paltalk chat rooms.
 
 | | |
 |---|---|
-| ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_1.jpg) | ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_2.jpg) |
-| ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_3.jpg) | ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_4.jpg) |
-| ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_5.jpg) | ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_6.jpg) |
-| ![Screenshot](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/My%20Snapshot_7.jpg) | |
+| **Start** | **Activity** |
+| ![Start page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Start.jpg) | ![Activity page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Activity.jpg) |
+| **Speakers** | **General** |
+| ![Speakers page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Speakers.jpg) | ![General page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_General.jpg) |
+| **Timing** | **Commands** |
+| ![Timing page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Timing.jpg) | ![Commands page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Commands.jpg) |
+| **Debate** | |
+| ![Debate page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Debate.jpg) | |
 
 CONTENTS
   What it does

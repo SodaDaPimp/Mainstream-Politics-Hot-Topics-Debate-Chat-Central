@@ -1,0 +1,696 @@
+PALTALK MIC TIMER 6.0 - HOW TO USE EVERY COMMAND
+==============================================================
+A plain-English guide. For the short technical reference, see COMMANDS.txt.
+
+
+HOW THIS WORKS - READ THIS FIRST
+==============================================================
+
+* Every command is typed straight into the Paltalk room's chat box,
+  starting with "!".
+
+* "Admin only" means only a room admin can use it - BY DEFAULT. Each
+  of the 24 extra commands has its own switches on Settings > Commands:
+    - an "On" switch, to turn that command off completely
+    - an "Admin only" switch, to open it up to everyone in the room
+  So if something below says "Admins by default" but you want anyone to
+  be able to use it, just go flip that switch. (The debate commands in
+  Section 4 don't have those two switches. Settings > Debate turns all
+  of them on or off at once.)
+
+* "name" means the person's Paltalk nickname. You can type it plain
+  (!dot-BigMike) or mark it with @ (!cut @Big Mike). A nickname of more
+  than one word ("Big Mike", "Ban Nork Romance1") is understood when
+  the timer knows it - the person is in the room, in the queue, on the
+  mic or in your lists. ALWAYS use @ when you want to be sure, and
+  when you type two names: that shows where the first one ends.
+    Correct:    !pair @Digital Gangster @Soda Da Pimp 180
+    Also fine:  !cut-BigMike
+
+* Seconds can be typed as 90, 90 seconds, 90s, 2 min or 1:30. A plain
+  number is always seconds: 150 is two and a half minutes (2:30), and
+  230 is 3 minutes 50 seconds. (At the end of !topic, minutes, hours
+  and days mean how long the topic stays pinned - see !topic.)
+
+* If somebody may not use a command, or types it wrong, the timer
+  answers them in the room. Those answers are limited, so nobody can
+  make the timer flood the room. People who aren't admins can type 5
+  commands in 10 seconds; after that the timer ignores them until it
+  has been quiet for a moment.
+
+* Capitals don't matter, and these spellings work too: !autotrim,
+  !auto trim, !cool-down, !fact-check, !un-pair, !un-freeze,
+  !start-pair, !pair-status, !pair me, !pair-lock.
+
+* When you connect again, everything the commands set up is forgotten:
+  pairings, debates, the topic, !mode, !vibe, !grace, !auto-trim,
+  cooldowns, held spots, votes. A command never changes your saved
+  settings.
+
+* [sec] or a number in brackets means "seconds" and is always
+  optional unless the example says otherwise.
+
+* Automatic housekeeping (no command needed): if somebody this timer
+  has dotted (over the limit, for a jump, from the Dot list, or by an
+  admin's !dot) is sitting in the Mic Queue while the dot is on, the
+  timer quietly takes them out of the queue. Raising your hand never
+  makes the timer open your menu or touch you in any way - it goes by
+  its own dots only, so a dot an admin put on by hand in Paltalk isn't
+  seen. Turn it off on Settings > Timing ("Take dotted people out of
+  the mic queue") if you ever want a dotted person to keep their place
+  in line anyway.
+
+* Commands that look alike but aren't:
+    - !pass and !bump both move somebody to the front of the line. !pass
+      may be used by the person speaking; !bump is for admins.
+    - !freeze stops every clock. A debate's !pause stops only the
+      speaker's clock.
+    - !boost and !dock add or take time on a normal turn. During a debate
+      use !add and !sub.
+    - !mode sets a whole time preset (limit, warning, time check). !vibe
+      stretches or shrinks whatever limit is in use. "!mode chill" (a
+      10-minute limit) is not "!vibe chill" (30% longer).
+    - !grace is the queue's no-show time: how long the next person may
+      leave a free mic alone. It is NOT the seconds to let go after time
+      is up (that is on Settings > Time's up).
+    - !swap with two names swaps two places in the queue. !swap on its
+      own, during a debate, changes which side goes first.
+
+
+==============================================================
+SECTION 1 - THE BASICS (always on, not on the Commands list)
+==============================================================
+
+!dot-name
+  WHAT IT DOES: Restricts ("dots") the named person right now, the
+                same as using Paltalk's own Restrict on them.
+  WHO CAN USE IT: Admins only - always, this can't be changed.
+  EXAMPLE: !dot-BigMike
+  NOTE: Can never be used on another admin. (Settings > Admins has one
+        tick that turns !dot and !undot off. It doesn't touch any other
+        command.)
+
+!undot-name
+  WHAT IT DOES: Removes a dot/restriction from the named person.
+  WHO CAN USE IT: Admins only - always.
+  EXAMPLE: !undot-BigMike
+  NOTE: A dot an admin puts on with !dot stays until an admin takes it
+        off - the timer never removes it by itself. (The timer's own
+        time's-up dots DO come off by themselves - see "Automatic"
+        below.) If you !undot somebody on the Dot list, the timer
+        leaves them alone until an admin types !dot for them again.
+
+!reboot
+  WHAT IT DOES: Restarts the timer from the room. It posts "Rebooting
+                the mic timer for (name) - back in a few seconds.",
+                saves every setting, closes, opens again by itself and
+                connects back to the same room - with every setting
+                just as it was. What the chat commands had set (!mode,
+                !vibe, !grace, !topic, !auto-trim, !cooldown), the
+                speaker stats and the speaker's time on the mic carry
+                over too.
+  WHO CAN USE IT: The people on the reboot list (Settings > Commands).
+                While that list is empty: everybody on the Admins page.
+  EXAMPLE: !reboot
+  NOTE: Handy when you are away from the PC: type !reboot from your
+        phone. Put the nickname you use on your phone on the reboot
+        list (or the Admins list). Settings > Commands has a tick that
+        turns !reboot off. It is not obeyed in the first 15 seconds
+        after the timer connects.
+
+
+==============================================================
+SECTION 2 - RUNNING THE MIC & THE QUEUE
+==============================================================
+
+!cut name [reason]
+  WHAT IT DOES: Cuts that person off. Typed alone, it dots them right
+                away. Add a reason and it posts that reason and gives
+                them 5 seconds to wrap up before they're dotted.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLES: !cut BigMike
+            !cut BigMike please wrap it up
+  NOTE: They must be on the mic.
+
+!cut 50
+  WHAT IT DOES: A number instead of a name shortens the CURRENT
+                speaker's remaining time by that percent, instantly.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !cut 50   (cuts their remaining time in half)
+           !cut 50%  (the same)
+  NOTE: 1 to 99.
+
+!pass name
+  WHAT IT DOES: Moves somebody who is waiting in the queue to the
+                front of the line, so they go next. It doesn't end
+                the speaker's own turn - they let go of the mic when
+                they are done. Works like !bump, but the speaker may
+                use it too.
+  WHO CAN USE IT: Anyone by default - the current speaker, or an admin.
+  EXAMPLE: !pass Kandi
+
+!freeze
+!unfreeze
+  WHAT IT DOES: !freeze pauses every running clock in the room (for
+                applause, a break, an announcement...). !unfreeze
+                starts every clock again from exactly where it paused.
+                A debate's clock is paused as well. (A debate's !pause
+                stops only the speaker's clock.)
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !freeze   then later   !unfreeze
+
+!boost 15
+  WHAT IT DOES: Gives whoever is on the mic right now 15 more seconds,
+                immediately.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !boost 15
+  NOTE: 1 to 120 seconds. With no number it is 15. In a debate, use
+        !add instead.
+
+!dock 15
+  WHAT IT DOES: Takes 15 seconds away from whoever is on the mic right
+                now, immediately.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !dock 15
+  NOTE: 1 to 120 seconds. With no number it is 15. In a debate, use
+        !sub instead.
+
+!clock
+  WHAT IT DOES: Posts how much time the current speaker has left. If
+                nobody's talking, posts the average turn length
+                instead. During a debate it posts how long is left
+                for whose turn it is.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !clock
+
+!mode debate
+!mode story
+!mode rapid
+!mode chill
+  WHAT IT DOES: Switches the whole room's mic time limit, final
+                warning, and time-check announcements to one of four
+                built-in presets, starting with the very next turn.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !mode rapid
+  NOTE: Lasts until you connect again. The pinned topic stays, but a
+        time limit of its own is switched off. debate = 3:00, story =
+        5:00, rapid = 1:00, chill = 10:00. Not the same as !vibe chill.
+
+!grace 90
+  WHAT IT DOES: Changes the queue's no-show time: how many seconds the
+                next person in line has to take a free mic before it
+                opens up to everyone else. Same number as "Next in
+                line must take a free mic within" on Settings >
+                Timing, but only until you connect again. Despite the
+                name, it is not the seconds to let go after time is
+                up.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !grace 90
+  NOTE: 0 to 3600 seconds (0 = no limit). With no number it posts what
+        it is now.
+
+!bump name
+  WHAT IT DOES: Moves that person straight to #1 in the mic queue -
+                Paltalk's own queue as well as the timer's.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !bump Kandi
+  NOTE: They must have their hand up.
+
+!swap name1 name2
+  WHAT IT DOES: Swaps two people's places in the queue (only changes
+                the order the timer has them in - doesn't click
+                anything inside Paltalk itself). Both must be waiting.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !swap Kandi BigMike
+
+!hold
+!back
+  WHAT IT DOES: !hold lets you step out of the queue for a minute
+                without losing your spot. !back puts you right back
+                in that exact spot when you're ready.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !hold   (step away)   then later   !back
+
+!snipe
+  WHAT IT DOES: Jumps a trusted regular straight to the front of the
+                line for one quick turn of exactly 30 seconds. Only
+                works once per connection, only with their hand up,
+                and only for names you've put on the snipe list.
+  WHO CAN USE IT: Anyone on the snipe list (set on Settings >
+                  Commands) by default.
+  EXAMPLE: !snipe
+  SETUP: Add trusted names to the snipe list on Settings > Commands
+         first, or this does nothing for them.
+
+
+==============================================================
+SECTION 3 - PAIRING TWO PEOPLE UP (simple back-and-forth)
+==============================================================
+Use this for a basic 1-on-1 back-and-forth with its own time limit -
+not a full structured debate. (For a real structured debate with
+opening/rebuttal/closing rounds, see Section 4 below.)
+
+!pair name1 name2 [sec]
+  WHAT IT DOES: Pairs two people up. They take turns on the mic, each
+                getting their own time limit (the number you give, or
+                a default from Settings > Debate if you leave it out) instead
+                of the room's normal mic limit. While paired, anyone
+                else who grabs the mic is dotted immediately - only
+                the two paired people may be on it.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !pair @Digital Gangster @Soda Da Pimp 180
+  NOTE: The pairing clears itself automatically once both people have
+        used up their time - unless !pairlock is turned on (below).
+        Somebody who lets go of the mic early keeps what is left for
+        their next turn.
+
+!pair name1 name2 mod name3 [sec]
+  WHAT IT DOES: Same as above, but adds a THIRD person as moderator.
+                The moderator can take the mic any time, as often as
+                they like, with no time limit, and is never dotted
+                for it. Built for a debate with a moderator keeping
+                order between two debaters.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !pair @Digital Gangster @Soda Da Pimp mod @Ref Erie 180
+  ALSO WORKS: !pair @Digital Gangster @Soda Da Pimp @Ref Erie 180
+              (a third @name is the moderator, "mod" or not)
+  WITH A DEBATE PRESET: !pair @Digital Gangster @Soda Da Pimp mod @Ref Erie rapid
+
+!unpair
+  WHAT IT DOES: Ends the pairing right now, and tells the room who
+                ended it. "!pair" with no names does the same. It
+                also ends by itself when one of the two has been
+                out of the room for a minute.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !unpair
+
+!pairme name [sec]
+  WHAT IT DOES: Anyone (not just admins) can ASK to be paired with
+                someone. That person must type !accept or !decline -
+                the request expires after 2 minutes if they don't
+                answer.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !pairme @Digital Gangster 180
+  NOTE: If NEITHER of the two is an admin, an admin has to type !accept
+        as well, because everybody else is kept off the mic while a
+        pairing is active. Turn that off on Settings > Debate ("Two
+        people who aren't admins need an admin's OK to pair up"). Two
+        people who aren't admins can't replace a pairing or a debate
+        that is already running.
+
+!accept
+!decline
+  WHAT IT DOES: Answers a !pairme (or !challenge, below) request sent
+                to you.
+  WHO CAN USE IT: The person who got the request - and then an admin,
+                  when neither of the two is one.
+  EXAMPLE: !accept
+
+!pairlock on
+!pairlock off
+  WHAT IT DOES: Normally a pairing ends once both people have used up
+                their time. Turning this ON keeps that same pair going turn
+                after turn until someone types !unpair.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !pairlock on
+  NOTE: Only while a pairing is active. "!pairlock" on its own
+        switches it over (on to off, off to on).
+
+
+==============================================================
+SECTION 4 - DEBATE MODE (full structured debates)
+==============================================================
+A built-in, step-by-step debate format: opening statements, rebuttal
+rounds, closing statements - with ready-made presets so you don't have
+to set all the timing by hand. Turned on by default (its own page:
+Settings > Debate). It never changes how plain !pair/!pairme above
+work - those still behave exactly the same, with or without Debate
+Mode on.
+
+!pair name1 name2 preset
+  WHAT IT DOES: Starts a full structured debate (instead of a simple
+                pairing) using one of the built-in presets below.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !pair @Digital Gangster @Soda Da Pimp classic
+  NOTE: The debate begins once both have their hands up (or are on the
+        mic), or when an admin types !startpair.
+
+!pair name1 name2 120/60/30
+  WHAT IT DOES: Same as above, but with your OWN custom timing instead
+                of a preset name - seconds per round, same length for
+                both sides. 2 numbers = opening + closing. 3 numbers =
+                + a rebuttal round. 4 numbers = + a second rebuttal
+                round (up to 6 numbers).
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !pair @Alice @Bob 120/60/30
+
+  THE BUILT-IN PRESETS:
+    classic   (the default, ~14 min total)
+              Opening 3 min each, Rebuttal 1: 2 min each,
+              Rebuttal 2: 1 min each, Closing 1 min each.
+              Warns at 30 seconds and 10 seconds left.
+
+    rapid     (~5 min total - a quick debate)
+              Opening 1 min each, Rebuttal 1: 45 sec each,
+              Rebuttal 2: 30 sec each, Closing 30 sec each.
+              Warns at 15 seconds and 5 seconds left.
+
+    crossex   (~12 min total - cross-examination style)
+              Opening 2 min each, then each side gets 2 minutes to
+              question the other side directly, then Closing 2 min
+              each. Whoever is asking questions holds the mic and
+              the clock during their turn.
+
+    chess     (10 min total - like a chess clock)
+              Each side gets a 5-minute "time bank" they can spend
+              however they like, back and forth, using !next to pass
+              the clock over. The debate ends the moment a side's turn
+              comes up with nothing left in their bank.
+              Warns at 2 min, 1 min, 30 sec, and 10 sec left in the
+              bank.
+
+    deepdive  (~24 min total - a longer, detailed debate)
+              Opening 5 min each, Rebuttal 1: 3 min each,
+              Rebuttal 2: 2 min each, Closing 2 min each.
+              Warns at 1 min, 30 sec, 10 sec left.
+
+    tagteam   (2v2 team debate, ~16 min total)
+              Opening 2 min each (first person from Team A, then Team
+              B, then the second person from each team), then
+              Rebuttal and Closing split the same way, 1 min each.
+              You must set up both teams with !team first (below).
+
+!presets
+  WHAT IT DOES: Posts the list above (names and timing) in the room,
+                in one message, so you don't have to remember it.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !presets
+
+!challenge name [preset]
+  WHAT IT DOES: Sends someone a direct 1-on-1 debate challenge (the
+                classic preset if you don't name one). They get 45
+                seconds to !accept or !decline.
+  WHO CAN USE IT: Anyone.
+  EXAMPLE: !challenge BigMike crossex
+  NOTE: If neither of you is an admin, an admin has to type !accept as
+        well (see !pairme).
+
+!team A name1 name2
+!team B name1 name2
+  WHAT IT DOES: Sets the two people on one team for a 2v2 tagteam
+                debate. As soon as BOTH teams are set, the debate
+                starts automatically - no extra command needed.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !team A @Alice @Carol      (sets Team A)
+           !team B @Bob @Dana         (sets Team B - debate starts)
+
+!startpair
+  WHAT IT DOES: Starts the debate immediately, instead of waiting for
+                both sides to raise their hand or be seen on the mic
+                first.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !startpair
+
+!next   (short for: !n)
+  WHAT IT DOES: Ends the current turn early and hands off to the next
+                speaker. The person currently talking can use this on
+                themselves too (except during a few "protected"
+                seconds right at the start/end of a turn - an admin
+                can always use it no matter what).
+  WHO CAN USE IT: The active speaker, or an admin.
+  EXAMPLE: !next
+
+!swap
+  WHAT IT DOES: DURING AN ACTIVE DEBATE ONLY: the side that goes second
+                goes first, from the next round on. The round that is
+                being spoken is finished as it was - nobody is
+                interrupted, skipped or heard twice. Not in a chess
+                debate (there, !next hands the clock over).
+  WHO CAN USE IT: Admins only, and only while a debate is running.
+  EXAMPLE: !swap
+  NOTE: Outside a debate, "!swap name1 name2" is the different, plain
+        queue-swap command from Section 2.
+
+!pause
+!resume
+  WHAT IT DOES: Freezes or restarts just the current speaker's clock
+                during a debate (for a technical hiccup, applause,
+                etc). If they let go of the mic meanwhile, their turn
+                waits for them.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !pause   then later   !resume
+
+!add 30
+!sub 30
+  WHAT IT DOES: Adds or takes away seconds from the current turn (or
+                the current chess-mode time bank).
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !add 30
+  NOTE: 1 to 600 seconds. With no number it is 15.
+
+!prep
+  WHAT IT DOES: Spends your side's one-time "prep time" bank (45
+                seconds by default - change it, or turn it off
+                entirely with 0, on Settings > Debate) before your
+                turn properly starts the clock. Each side only gets
+                this once per debate.
+  WHO CAN USE IT: The active speaker, or an admin.
+  EXAMPLE: !prep
+
+!pairstatus
+  WHAT IT DOES: Posts whose turn it is in the debate and how long they
+                have left. Outside a debate, posts the plain pairing
+                instead, if one is active.
+  WHO CAN USE IT: Anyone.
+  EXAMPLE: !pairstatus
+
+!unpair   (also ends a debate, same as Section 3)
+  WHAT IT DOES: Ends the debate (or plain pairing) right now. With
+                nothing running, it clears a !team side that was
+                set up for a tagteam that never started.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !unpair
+
+SHORT ALIASES - these do exactly the same thing as the longer version:
+  !p   =   !pair
+  !n   =   !next
+  !up  =   !unpair
+
+
+==============================================================
+SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
+==============================================================
+
+!gong
+  WHAT IT DOES: A group vote to cut whoever's on the mic. Once enough
+                DIFFERENT people type !gong within 10 seconds of each
+                other (5 by default - change the number on Settings >
+                Commands), that person is cut. After every vote, the
+                room is told how many more votes are still needed.
+                Typing it more than once yourself still only counts as
+                ONE vote.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !gong
+
+!encore
+  WHAT IT DOES: A group vote to give someone a bonus. If enough
+                DIFFERENT people type !encore within 15 seconds of
+                somebody's turn ending (3 by default - change it on
+                Settings > Commands), that person gets 60 extra
+                seconds the next time they get back on the mic. If
+                the 15-second window has already closed, the room
+                is told that too. Nobody can vote for their own
+                encore.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !encore
+
+!vibe chill
+!vibe hype
+!vibe heated
+  WHAT IT DOES: Scales everyone's mic time limit. "chill" gives 30% more
+                than it was when !vibe was first used (or than the
+                current !mode), "heated" gives 30% less, and "hype"
+                puts it back. Lasts until you connect again.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !vibe chill
+
+!bet 45
+  WHAT IT DOES: A guessing game - guess how many seconds the CURRENT
+                speaker will end up holding the mic for. Whoever
+                guessed closest gets named once that turn ends. You
+                can't bet on your own turn.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !bet 45
+  NOTE: Up to 7200 seconds. Betting again changes your guess.
+
+!auto-trim on
+!auto-trim off
+  WHAT IT DOES: While on, every new turn is automatically shortened by
+                20 seconds whenever 8 or more people are waiting in
+                line - and goes back to the normal length once the
+                line is short again.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !auto-trim on
+  NOTE: "!auto-trim" on its own switches it over.
+
+!cooldown @name 5
+  WHAT IT DOES: Dots that person right now and keeps them off the mic
+                for that many minutes. The dot comes off by itself when
+                the time is up. If it is taken off before that and they
+                try the mic, they're dotted again.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !cooldown @BigMike 5
+  NOTE: The @ in front of the name is needed. 1 to 1440 minutes; 5 if
+        you give none. "2 hours" works too.
+
+!cooldown remove @name
+  WHAT IT DOES: Ends that person's cooldown early and takes the dot off.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !cooldown remove @BigMike
+
+!topic text [sec] [how long]
+  WHAT IT DOES: Pins a topic that gets posted along with every new
+                speaker's turn - optionally with its own time limit
+                for each turn, and optionally for only so long:
+                minutes, hours or days at the end, after which it
+                clears itself and the timer posts "The pinned topic
+                was cleared." Typing "!topic" with nothing after it,
+                or "!topic clear", clears the pinned topic right away.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !topic Is pineapple on pizza okay? 90
+           !topic Immigration 30 min   (clears itself after 30 minutes)
+           !topic Immigration 2 hours  (clears itself after 2 hours)
+           !topic Immigration 3 days   (clears itself after 3 days)
+           !topic Guns 90 2 hours      (1:30 turns, clears itself after 2 hours)
+           !topic Guns 2:30            (2 minutes 30 seconds a turn)
+           !topic Guns 150             (the same: 150 seconds = 2:30)
+           !topic World War 2          (all topic, no limit)
+           !topic what do you think about this? yes/no let us know
+                                       (long topics with spaces work - up to 400 letters)
+           !topic "Top 10" 45 sec      (quotes: all of it is topic)
+           !topic 120                  (only changes the turn limit)
+           !topic 2 hours              (only changes how long it stays)
+           !topic                      (clears it)
+           !topic clear                (clears it too - so do off, unpin, remove,
+                                        none, stop, delete and reset)
+  NOTE: How long it stays: 1 minute to 30 days (also 30m, 2h, 3d or
+        "for 2 hours"). The turn limit is 10 to 1800 seconds; a number
+        at the end is taken for it when it is in seconds ("45 sec",
+        "90s"), in minutes and seconds ("2:30") or looks like one: 15
+        to 1800 and a multiple of 5. A plain number is SECONDS:
+        "!topic Guns 230" gives 3:50 turns, not 2:30 - for two and a
+        half minutes type 150 or 2:30. Put the topic in quotes if it
+        ends in words like "4 days" itself.
+
+!recap
+  WHAT IT DOES: Posts a quick summary of the session so far: how many
+                turns there have been, the average turn length, who
+                got cut the fastest, and who earned the most encores.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !recap
+
+
+==============================================================
+SECTION 6 - MODERATION EXTRAS
+==============================================================
+
+!slap name
+  WHAT IT DOES: Bounces that person out of the room completely, using
+                Paltalk's own Bounce feature, and posts that they got
+                "slapped". This is NOT a dot - they can come right back
+                into the room unless you also ban them inside Paltalk.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !slap TrollAccount99
+
+!factcheck your question here
+  WHAT IT DOES: Looks up a claim in a database of REAL published
+                fact-checks (PolitiFact, Snopes, FactCheck.org, AP,
+                etc) and posts the verdict with a link to the
+                article. If nothing's been published on it yet, it
+                says so.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !factcheck is it true the moon landing was faked
+  SETUP REQUIRED: You need this free API key pasted into
+                  Settings > Commands first, or this does nothing:
+      - Fact Check Tools key: developers.google.com/fact-check/tools/api
+  NOTE: Only one !factcheck can run at a time. If someone asks while
+        one is still working, they're told "already looking something
+        up" until the first answer is posted.
+
+
+==============================================================
+AUTOMATIC - WHAT THE TIMER DOES BY ITSELF (no command needed)
+==============================================================
+
+* Every turn is timed. With the default 2-minute limit: a time check
+  every 30 seconds, a final warning 10 seconds before the end, and at
+  2:00 "time is up - release the mic or you will be dotted in 5
+  seconds". Still talking at 2:05? They are dotted, and the room is
+  told why. Every time and message can be changed in Settings.
+
+* The timer's own dots (time's up, !cut, !gong, a queue jump) come off
+  by themselves after 5 seconds (Settings > Time's up, "Take the dot off
+  again after"), and the room is told "your dot has been removed" -
+  only once the dot is really off. If Paltalk doesn't take it, the
+  timer keeps trying (every minute, then every 5 minutes after half an
+  hour) and the Activity tab says when you should undot them by hand.
+  Somebody who left the room gets the dot taken off as soon as they
+  type in the chat again. Whoever is still dotted when the timer is
+  closed is undotted the next time it connects.
+
+* A dot an admin gives (with !dot or by hand in Paltalk) is never
+  taken off by the timer. Neither is a !cooldown dot before its time
+  is up.
+
+* Admins and people with untimed colours are never timed, and never
+  dotted for their time or for taking the mic out of turn.
+
+* Out of turn (Settings > General, rules 1 to 3): by default somebody
+  who takes the mic without being in the queue is dotted, and so is
+  somebody in the queue who takes a free mic ahead of people still
+  waiting. Somebody in the queue who takes the mic while another
+  person is talking is just timed.
+
+* The next person in the queue has a no-show time (!grace, Settings >
+  Timing) to take a free mic before it opens up to everyone else.
+
+* People on the Dot list (Settings > Admins) are kept dotted: whenever
+  one of them tries the mic, raises a hand or types in the room without
+  a dot, the timer dots them again.
+
+* Somebody the timer has dotted who sits in the Mic Queue while the
+  dot is on is taken out of the queue (Settings > Timing).
+
+
+==============================================================
+A FEW IMPORTANT NOTES FOR ADMINS
+==============================================================
+
+1. !dot-name and !undot-name NEVER work on another admin, no matter
+   what - that can't be changed.
+
+2. !cut, !cooldown, !slap and !gong are different: BY DEFAULT they work on
+   ANYONE, including other admins - so a crowd can !gong an admin off
+   the mic just like anyone else. If you don't want that:
+     - Untick "!cut, !cooldown and !slap work on admins too" at
+       the top of Settings > Commands to make those three leave admins
+       alone (same as !dot already does).
+     - !gong has its OWN choice right below that one, "Who the
+       crowd's !gong works on": "Everybody, admins too" (the default)
+       or "Everybody except admins". Set it on its own without
+       touching the others - whichever combination you want.
+
+3. Each of the 24 extra commands can be switched off completely, or
+   switched between "Admins only" and "Everyone", on Settings >
+   Commands. The debate commands are switched on or off together on
+   Settings > Debate. Use what you want, turn off what you don't.
+
+4. To make the timer ignore somebody's commands, add them to the
+   ignore list on Settings > Commands with an @ in front, one per
+   line (@Big Mike) - a nickname with spaces is read whole that way.
+   The timer then does nothing about any command they type, with no
+   answer at all; they are still timed on the mic like everyone
+   else. The tick above the list turns it on and off.
+
+
+Copyright SodaDaPimp 2026.

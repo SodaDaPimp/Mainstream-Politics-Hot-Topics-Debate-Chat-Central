@@ -2025,7 +2025,8 @@ Commands that look alike but aren't:
     !accept  /  !decline          [Whoever got the request]
         Answers a !pairme or !challenge request sent to you (an
         admin's !accept or !decline answers for two people who
-        have agreed and are waiting for an admin).
+        have agreed and are waiting for an admin). The one who
+        sent a request can type !decline to take it back.
 
     !pairlock on|off              [Admin only]
         Normally a pairing ends once both people have used up

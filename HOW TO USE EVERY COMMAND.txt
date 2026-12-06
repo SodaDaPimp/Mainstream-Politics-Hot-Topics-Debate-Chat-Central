@@ -301,7 +301,8 @@ opening/rebuttal/closing rounds, see Section 4 below.)
 !accept
 !decline
   WHAT IT DOES: Answers a !pairme (or !challenge, below) request sent
-                to you.
+                to you. The one who SENT a request can type !decline
+                to take it back.
   WHO CAN USE IT: The person who got the request - and then an admin,
                   when neither of the two is one.
   EXAMPLE: !accept

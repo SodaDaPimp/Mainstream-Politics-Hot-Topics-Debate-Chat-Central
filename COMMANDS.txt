@@ -215,7 +215,8 @@ THE 26 EXTRA CHAT COMMANDS (Settings > Commands)
   Anyone (not just admins) can ask to be paired with somebody else;
   that person has to type !accept or !decline before the pairing
   starts. Works exactly like !pair once accepted. The request expires
-  after two minutes if nobody answers.
+  after two minutes if nobody answers. The one who asked can take it
+  back with !decline.
   If NEITHER of the two is an admin, an admin has to type !accept as
   well (or !decline), because everybody else is kept off the mic while
   a pairing is active. Switch that off on Settings > Debate ("Two
@@ -296,6 +297,7 @@ off, an admin who types a debate command is told so.
   named); they have 45 seconds to !accept or !decline. Works the same
   way as !pairme, just for a structured debate instead of a plain
   pairing - an admin's !accept is needed too when neither is an admin.
+  The one who sent it can take it back with !decline.
   Example: !challenge BigMike crossex
   Open to everyone.
 

@@ -61,8 +61,14 @@ you.
     so a dotted person never clogs up the line.
   - Runs full structured debates (Debate / Pair Mode): opening,
     rebuttal and closing rounds with ready-made presets, a 2v2
-    tagteam mode, a chess-clock time-bank mode, and prep time -
-    on top of simple two-person pairing with !pair.
+    tagteam mode, a chess-clock time-bank mode, a three-way
+    Survivor Mode, !yield and prep time - on top of simple
+    two-person pairing with !pair.
+  - Lets the room pick the winner of every debate with !vote1 /
+    !vote2, posts the live tally and keeps a leaderboard for
+    each night.
+  - A crowd meter (!fire / !cap) and quick lookups (!define /
+    !wiki) for the room.
   - A Free mic switch turns the timer off for everyone: no time
     limit, no warnings, no dots. With it off, the mic queue is
     strict: only people in the queue may take the mic. Anyone
@@ -264,9 +270,38 @@ New and changed
     admin can check it on Settings > Commands), Google is busy
     (try again in a minute), or Google couldn't be reached. A
     magnifying glass goes in front of every fact-check line.
+  - Audience voting. In the closing minutes of every debate the
+    room picks the winner with !vote1 or !vote2; the debaters
+    can't vote. The timer posts the live tally, names the
+    winner a minute after the debate ends, and keeps tonight's
+    leaderboard: !scoreboard posts it (!scorebored works too).
+    Every night's leaderboard is kept. An admin can also open a
+    vote between any two people: !voting @Name1 @Name2.
+  - The time bank is a real chess clock now (!timebank @A @B 5):
+    each debater's clock runs only while they are on the mic,
+    so they pass it back and forth as often as they like. At
+    0:00 they are muted for the rest of the match.
+  - !yield: the speaker hands the rest of their turn to the
+    other side at once - "Alice yields! Bob, you're on the
+    spot".
+  - Survivor Mode (!survivor @A @B @C): three debaters, two
+    rounds, then the room votes one off with !boot, and the
+    last two debate for the win. Ties get 30-second pleas and a
+    sudden-death vote; an admin can settle one with !tiebreak.
+  - The crowd meter: while somebody is on the mic the room
+    reacts with !fire or !cap, and the timer posts "[CROWD
+    METER: 85% FIRE]" or "[CAP ALERT: Chat isn't buying it!]".
+    It has an On box on Settings > Commands.
+  - !define and !wiki post a quick definition or a short,
+    neutral Wikipedia summary, so a debate doesn't stall over
+    what a word means. With Admin only ticked, only the admins
+    can use them.
 
 Fixed
 
+  - A debate turn's announcement ("[Opening] Big Mike - 3:00")
+    put only the first word of a name with a space in bold. The
+    whole name is bold now.
   - When the timer's Paltalk dropped out of the room and joined
     it again, the timer repeated old posts one after another
     ("Topic pinned ...", "Nobody is on the mic to gong."). On
@@ -1441,7 +1476,7 @@ Reset messages puts every message back to its original words.
 Commands
 ~~~~~~~~
 
-Each of the 24 extra commands has an On box and an Admin only
+Each of the 26 extra commands has an On box and an Admin only
 box (unticked = anybody in the room may use it). Press Save
 after changing them. What each command does is under ADMIN
 COMMANDS below.
@@ -1461,6 +1496,13 @@ COMMANDS below.
   !encore: votes needed for 60 extra seconds   [default: 3]
       Different people typing !encore within 15 seconds after a
       turn ends.
+
+  Crowd meter: reactions needed before it posts   [default: 3]
+      Different people reacting with !fire or !cap in the last
+      15 seconds.
+
+  Crowd meter: post it at most every (seconds)   [default: 20]
+      10 to 300.
 
   !factcheck - Fact Check Tools key   [default: Empty]
       A free key from Google's Fact Check Tools. !factcheck
@@ -1503,6 +1545,29 @@ Debate
       0 = !prep is off.
 
   Debate: seconds to let go after a turn hits 0:00   [default: 3]
+      Also when a time bank reaches 0:00.
+
+  Time bank: each debater's total time (seconds)   [default: 300]
+      For !timebank (or the timebank preset) with no time typed.
+
+  Let the room vote on every debate (!vote1 / !vote2)
+      [default: On] Unticked, nobody can vote and nothing about
+      votes is posted; !scoreboard still shows the leaderboards.
+
+  Voting: stays open after the debate ends (seconds)
+      [default: 60] Then the winner is posted and the
+      leaderboard updated.
+
+  Voting: post the live tally at most every (seconds)
+      [default: 30] Only when it changed. 0 = only when somebody
+      types !tally.
+
+  Leaderboard: a new night starts at (hour, 0-23)   [default: 6]
+      So a debate night that goes past midnight stays one night.
+
+  Post tonight's leaderboard in the room  (button)
+  Start tonight's leaderboard over  (button)
+      The earlier nights are kept either way.
 
 The presets and the debate commands are under DEBATE / PAIR MODE
 below.
@@ -2057,6 +2122,26 @@ Commands that look alike but aren't:
         Needs a free key (Settings > Commands). See COMMANDS.txt
         for the details.
 
+    !fire  /  !cap                [Everyone]
+        The crowd meter. While somebody is on the mic, react
+        with !fire (or !hype) for a good point and !cap for
+        nonsense. Each person counts once: their latest reaction
+        in the last 15 seconds. Once 3 people have reacted, the
+        timer posts "[CROWD METER: 85% FIRE]" - or "[CAP ALERT:
+        Chat isn't buying it!]" when 70% or more say cap - at
+        most every 20 seconds (both numbers are on Settings >
+        Commands). The speaker can't react to themselves. Untick
+        On to switch the meter off.
+
+    !define word  /  !wiki topic  [Everyone]
+        !define posts a short definition from Wiktionary - or,
+        for a name, a movement or a phrase the dictionary hasn't
+        got, Wikipedia's summary. !wiki posts the first two
+        sentences of Wikipedia's article, with its link. Free,
+        no key needed; only the word or topic is sent, never who
+        asked. Tick Admin only (Settings > Commands) to keep it
+        to the Admins list.
+
 Admins and the extra commands: !cut, !cooldown and !slap work on
 an admin too unless you untick "!cut, !cooldown and !slap work
 on admins too" (Settings > Commands). !gong has its own choice
@@ -2068,17 +2153,18 @@ DEBATE / PAIR MODE
 --------------------------------------------------------------
 
 A structured, multi-phase version of !pair for a real debate:
-opening statements, rebuttal rounds and a closing statement, with
-six ready-made presets so you don't have to time anything by
-hand, plus a tagteam (2v2) mode, a chess-clock time-bank mode,
-one-time prep time per side, and short aliases. It has its own
-settings page (Settings > Debate) with one tick that switches
-all of it on or off. The debate commands have no On and Admin
-only ticks of their own: who may use each one is shown below.
-Plain !pair / !pairme / !accept / !decline work with or without
-Debate Mode on, and a plain flat-seconds pairing ("!pair name1
-name2 45") still works while Debate Mode is on. With it off, an
-admin who types a debate command is told so.
+opening statements, rebuttal rounds and a closing statement,
+with six ready-made presets so you don't have to time anything
+by hand, plus a tagteam (2v2) mode, a chess-clock time-bank
+mode, a three-way Survivor Mode, audience voting with a nightly
+leaderboard, one-time prep time per side, and short aliases. It
+has its own settings page (Settings > Debate) with one tick that
+switches all of it on or off. The debate commands have no On and
+Admin only ticks of their own: who may use each one is shown
+below. Plain !pair / !pairme / !accept / !decline work with or
+without Debate Mode on, and a plain flat-seconds pairing ("!pair
+name1 name2 45") still works while Debate Mode is on. With it
+off, an admin who types a debate command is told so.
 
 Starting a debate
 
@@ -2104,12 +2190,16 @@ Starting a debate
                   side gets 2 minutes to question the other
                   directly, then Closing 2 min each. The asker
                   holds the mic and the clock during their turn.
-        chess     (10 min total) Each side gets a 5-minute time
-                  bank for unlimited back-and-forth; !next passes
-                  the clock to the other side. Warns at 2m, 1m,
-                  30s, 10s left in the bank. Ends the moment a
-                  side's turn comes up with nothing left in their
-                  bank.
+        timebank  (also typed chess; 5 min each unless a time
+                  is typed) Each debater gets one bank of time
+                  instead of rounds. Their clock runs only while
+                  they are on the mic, so they pass it back and
+                  forth as often as they like. Warns at 2m, 1m,
+                  30s, 10s left in a bank. At 0:00 they get the
+                  seconds to let go, then they are muted for the
+                  rest of the match. It ends when both are out -
+                  or when one is out and the other stays off the
+                  mic for 20 seconds.
         deepdive  (~24 min total) Opening 5 min each, Rebuttal 1:
                   3 min each, Rebuttal 2: 2 min each, Closing 2
                   min each. Warns at 1m, 30s, 10s left.
@@ -2119,8 +2209,14 @@ Starting a debate
                   each. Needs !team first (below).
 
     !presets                           [Admin only]
-        Posts the list above (names and timing) in the room, in
-        three messages.
+        Posts the preset names and their lengths in the room, in
+        one message.
+
+    !timebank name1 name2 [time]       [Admin only]
+        Starts a time bank debate (the timebank preset above).
+        5, 5 min, 300 or 4:30 is each debater's bank; nothing
+        typed = Settings > Debate. "mod name" adds a moderator,
+        as with !pair.
 
     !challenge name [preset]           [Everyone]
         Sends someone a direct 1v1 debate challenge (classic
@@ -2147,13 +2243,23 @@ Running a debate
         same thing during an active debate. The active speaker
         can use it on themselves too, except during a few
         "protected" seconds right at the start/end of a turn - an
-        admin can always use it regardless.
+        admin can always use it regardless. A time bank debate
+        has no turns: once one debater is out of time, !next from
+        the other (or an admin) ends the match.
+
+    !yield                             [The active speaker]
+        Hands the rest of your turn to the other side at once:
+        "Alice yields! Bob, you're on the spot - the last 2:00 of
+        the turn are yours." Their clock starts when they take
+        the mic, then the debate goes on as planned. A turn can
+        be yielded once - not with under 5 seconds left, not in
+        prep time, and not in a time bank debate.
 
     !swap                              [Admin only, debate active]
         The side that goes second goes first, from the next
         round on. The round being spoken is finished as it was:
         nobody is interrupted, skipped or heard twice. Not in a
-        chess debate. (Outside a debate,
+        time bank debate. (Outside a debate,
         "!swap name1 name2" is the different, plain queue-swap
         command above.)
 
@@ -2163,8 +2269,11 @@ Running a debate
         mic meanwhile, their turn waits for them.
 
     !add 30  /  !sub 30                [Admin only]
-        Adds or takes away 1 to 600 seconds from the current turn
-        (or the current chess-mode time bank); with no number 15.
+        Adds or takes away 1 to 600 seconds from the current
+        turn; with no number 15. In a time bank debate, !add 30
+        name gives that debater 30 seconds (no name: whoever
+        spoke last); time given to somebody who is out unmutes
+        them.
 
     !prep                              [The active speaker, or an admin]
         Spends your side's one-time prep bank (45 seconds by
@@ -2180,11 +2289,84 @@ Running a debate
 
     Short aliases: !p = !pair, !n = !next, !up = !unpair.
 
+Audience voting and the leaderboard
+
+    In the closing minutes of every debate the room picks the
+    winner. Voting opens by itself when the Closing round starts
+    (in a time bank debate: when the two banks have 2 minutes
+    left between them) and stays open a minute after the debate
+    ends. Then the winner is posted and goes on tonight's
+    leaderboard. The debaters and the moderator can't vote.
+
+    !vote1  /  !vote2                  [Everyone]
+        One vote each; voting again changes it. !vote 1, !vote A
+        or !vote and a debater's name work too.
+
+    !tally                             [Everyone]
+        Posts the votes so far ("LIVE VOTE: Alice 5, Bob 3").
+        The timer also posts it by itself, at most every 30
+        seconds and only when it changed.
+
+    !scoreboard                        [Everyone]
+        Posts tonight's top 5 (wins-losses). Also typed
+        !scorebored, !leaderboard or !leaderbored. !scoreboard
+        yesterday posts the night before; !scoreboard 2026-12-05
+        a night by its date.
+
+    !voting name1 name2 [time]         [Admin only]
+        Opens a vote between any two people, by name. A time like
+        2 min sets how long it stays open (15 seconds to 60
+        minutes). Naming the two in the debate opens the
+        debate's own vote.
+
+    !vote open / close / cancel        [Admin only]
+        Opens voting now (also for a plain !pair), closes it now
+        and posts the winner, or throws this vote away.
+
+    A night runs until 6 in the morning, so a debate night past
+    midnight stays one night. Every night's leaderboard is kept
+    in debate_leaderboard.json next to the program, one for each
+    room. Settings > Debate has the voting tick, its numbers and
+    buttons to post tonight's leaderboard or start it over.
+
+Survivor Mode
+
+    !survivor name1 name2 name3        [Admin only]
+        Three debaters, one mic. In Round 1 and Round 2 each one
+        speaks 1:30 in turn. Then the room has 45 seconds to vote
+        one of them off with !boot, and nobody may take the mic
+        while it votes. The last two debate a championship round,
+        2:00 each, and the room picks the champion with !vote1 /
+        !vote2. It starts once all three raise their hands, or
+        when an admin types !startpair.
+
+    !boot 1  /  !boot 2  /  !boot 3    [Everyone but the three]
+        Votes that debater off (!boot name works too). Each
+        person's latest vote counts. An admin's !next closes the
+        vote at once.
+
+    A tie: the tied debaters get 30 seconds each to plead their
+    case, then a 20-second sudden-death vote between only them.
+    Tied again: a coin flip.
+
+    !tiebreak 1  /  !tiebreak name     [Admin only]
+        Settles a tie at once: that one is out.
+
+    !stopsurvivor                      [Admin only]
+        Calls the match off.
+
+    The one voted off is dotted for the rest of the match; the
+    dot comes off when it ends. A debater who leaves the room
+    forfeits: during the rounds the other two go straight to the
+    championship, and in the championship the other one wins.
+
 Names with spaces or symbols in them should be marked with @ to
 be read in full, for example:
     !pair @Digital Gangster @Soda Da Pimp classic
     !pair @Digital Gangster @Soda Da Pimp mod @Ref Erie 180
     !team A @Alice @Carol        then        !team B @Bob @Dana
+    !survivor @Digital Gangster @Alice @Big Mike
+    !voting @Digital Gangster @Big Mike 2 min
 
 For a plain-English walkthrough of every command above, see HOW
 TO USE EVERY COMMAND.txt.

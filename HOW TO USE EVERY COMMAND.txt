@@ -10,7 +10,7 @@ HOW THIS WORKS - READ THIS FIRST
   starting with "!".
 
 * "Admin only" means only a room admin can use it - BY DEFAULT. Each
-  of the 24 extra commands has its own switches on Settings > Commands:
+  of the 26 extra commands has its own switches on Settings > Commands:
     - an "On" switch, to turn that command off completely
     - an "Admin only" switch, to open it up to everyone in the room
   So if something below says "Admins by default" but you want anyone to
@@ -361,13 +361,15 @@ Mode on.
               each. Whoever is asking questions holds the mic and
               the clock during their turn.
 
-    chess     (10 min total - like a chess clock)
-              Each side gets a 5-minute "time bank" they can spend
-              however they like, back and forth, using !next to pass
-              the clock over. The debate ends the moment a side's turn
-              comes up with nothing left in their bank.
-              Warns at 2 min, 1 min, 30 sec, and 10 sec left in the
-              bank.
+    timebank  (also typed chess - like a chess clock, 5 min each)
+              Each debater gets one "time bank" instead of rounds.
+              Their clock only runs while they are on the mic, so
+              they can pass it back and forth as often as they like.
+              Warns at 2 min, 1 min, 30 sec, and 10 sec left in a
+              bank. At 0:00 they get a few seconds to let go, then
+              they are muted for the rest of the match. It ends when
+              both are out - or when one is out and the other stays
+              off the mic for 20 seconds.
 
     deepdive  (~24 min total - a longer, detailed debate)
               Opening 5 min each, Rebuttal 1: 3 min each,
@@ -385,6 +387,18 @@ Mode on.
                 in one message, so you don't have to remember it.
   WHO CAN USE IT: Admins only.
   EXAMPLE: !presets
+
+!timebank name1 name2 [time]
+  WHAT IT DOES: Starts a time bank debate (the timebank preset above)
+                between those two. The time is each debater's bank:
+                5, 5 min, 300 or 4:30. Type no time and they get the
+                "Time bank" number on Settings > Debate (5 minutes).
+                Their clock only runs while they are on the mic, so
+                they pass the mic back and forth freely. Whoever hits
+                0:00 is muted for the rest of the match.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !timebank @Digital Gangster @BigMike 4
+  NOTE: "mod name" on the end adds a moderator, the same as !pair.
 
 !challenge name [preset]
   WHAT IT DOES: Sends someone a direct 1-on-1 debate challenge (the
@@ -419,13 +433,31 @@ Mode on.
                 can always use it no matter what).
   WHO CAN USE IT: The active speaker, or an admin.
   EXAMPLE: !next
+  NOTE: A time bank debate has no turns. Once one debater is out of
+        time, !next from the other one (or an admin) ends the match.
+
+!yield
+  WHAT IT DOES: Hands the rest of YOUR turn to the other side, right
+                now - and puts them on the spot. The room sees:
+                "Alice yields! Bob, you're on the spot - the last
+                2:00 of the turn are yours. Take the mic."
+                Bob's clock starts when he takes the mic. After that
+                the debate carries on with the next turn as planned.
+                (In Survivor Mode it goes to whichever of the other
+                two speaks next.)
+  WHO CAN USE IT: Only the speaker whose turn it is.
+  EXAMPLE: !yield
+  NOTE: A turn can only be yielded once. It doesn't work with under 5
+        seconds left, during prep time, or in a time bank debate
+        (there, just let go of the mic and the other clock runs).
 
 !swap
   WHAT IT DOES: DURING AN ACTIVE DEBATE ONLY: the side that goes second
                 goes first, from the next round on. The round that is
                 being spoken is finished as it was - nobody is
-                interrupted, skipped or heard twice. Not in a chess
-                debate (there, !next hands the clock over).
+                interrupted, skipped or heard twice. Not in a time
+                bank debate (it has no rounds) or Survivor Mode (it
+                keeps its speaking order).
   WHO CAN USE IT: Admins only, and only while a debate is running.
   EXAMPLE: !swap
   NOTE: Outside a debate, "!swap name1 name2" is the different, plain
@@ -442,11 +474,13 @@ Mode on.
 
 !add 30
 !sub 30
-  WHAT IT DOES: Adds or takes away seconds from the current turn (or
-                the current chess-mode time bank).
+  WHAT IT DOES: Adds or takes away seconds from the current turn.
   WHO CAN USE IT: Admins only.
   EXAMPLE: !add 30
-  NOTE: 1 to 600 seconds. With no number it is 15.
+  NOTE: 1 to 600 seconds. With no number it is 15. In a time bank
+        debate, put a name after it: "!add 30 @BigMike" gives BigMike
+        30 more seconds in his bank (no name = whoever spoke last).
+        Time given to somebody who ran out unmutes them.
 
 !prep
   WHAT IT DOES: Spends your side's one-time "prep time" bank (45
@@ -476,6 +510,112 @@ SHORT ALIASES - these do exactly the same thing as the longer version:
   !n   =   !next
   !up  =   !unpair
 
+--- LETTING THE ROOM PICK THE WINNER (audience voting) ---
+
+In the closing minutes of every debate, the room votes on who won. You
+don't have to do anything: voting opens by itself when the Closing
+round starts (in a time bank debate, when the two banks have 2
+minutes left between them), and the Closing announcement tells the
+room how to vote. Voting stays open for a minute after the debate
+ends, then the timer posts the winner and puts the result on
+tonight's leaderboard. The debaters and the moderator can't vote.
+(To turn voting off, untick "Let the room vote on every debate" on
+Settings > Debate.)
+
+!vote1
+!vote2
+  WHAT IT DOES: Votes for a side - !vote1 for the side that opened,
+                !vote2 for the other. Everybody gets one vote; voting
+                again just changes it. !vote 1, !vote A, or !vote and
+                a debater's name work too.
+  WHO CAN USE IT: Anyone except the debaters and the moderator.
+  EXAMPLE: !vote1        or        !vote @Digital Gangster
+
+!tally   (also: !votes)
+  WHAT IT DOES: Posts the votes so far, like "LIVE VOTE: Alice 5,
+                Bob 3". The timer also posts this by itself while
+                votes are coming in (at most every 30 seconds, and
+                only when it changed).
+  WHO CAN USE IT: Anyone.
+  EXAMPLE: !tally
+
+!scoreboard   (also: !scorebored, !leaderboard, !leaderbored)
+  WHAT IT DOES: Posts tonight's top 5 debaters with their wins and
+                losses (and ties). "!scoreboard yesterday" shows last
+                night's, and "!scoreboard 2026-12-05" a night by its
+                date - every night's leaderboard is kept.
+  WHO CAN USE IT: Anyone.
+  EXAMPLE: !scoreboard
+  NOTE: A "night" runs until 6 in the morning (you can change the
+        hour on Settings > Debate), so a debate night that goes past
+        midnight still counts as one night. The leaderboards are
+        saved in debate_leaderboard.json next to the program, one
+        for each room. Settings > Debate also has a button to post
+        tonight's leaderboard and one to start tonight's over.
+
+!voting name1 name2 [time]
+  WHAT IT DOES: Opens a vote between ANY two people, by name - not
+                only during a debate. Add a time (like 2 min) to say
+                how long it stays open: 15 seconds to 60 minutes.
+                Naming the two people in the debate opens that
+                debate's own vote.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !voting @Digital Gangster @BigMike 2 min
+  NOTE: Put @ in front of each name so names with spaces work.
+
+!vote open
+!vote close
+!vote cancel
+  WHAT IT DOES: "open" starts voting right now (also for a plain
+                !pair). "close" ends it now and posts the winner.
+                "cancel" throws this vote away without counting it.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !vote close
+
+--- SURVIVOR MODE (three debaters, odd one out) ---
+
+!survivor name1 name2 name3
+  WHAT IT DOES: A three-way debate where the room votes one person
+                off. Here's how it goes:
+                  1. Round 1 and Round 2 - each of the three speaks
+                     for 1 minute 30, in turn.
+                  2. The room has 45 seconds to vote one of them off
+                     with !boot. Nobody may take the mic while the
+                     room is voting.
+                  3. If it's a tie, the tied people get 30 seconds
+                     each to plead their case, then there's a
+                     20-second sudden-death vote between only them.
+                     Tied again? A coin flip decides (or an admin
+                     uses !tiebreak).
+                  4. Championship - the last two get 2 minutes each,
+                     then the room picks the champion with !vote1 /
+                     !vote2, and the winner goes on tonight's
+                     leaderboard.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !survivor @Digital Gangster @BigMike @Alice
+  NOTE: It starts once all three raise their hands, or when an admin
+        types !startpair. The one voted off is muted for the rest of
+        the match. Somebody who leaves the room forfeits - during the
+        rounds, the other two go straight to the championship; in the
+        championship, the other one wins.
+
+!boot 1   /   !boot 2   /   !boot 3   /   !boot name
+  WHAT IT DOES: While the room is voting, votes that debater off the
+                mic. Only your latest vote counts.
+  WHO CAN USE IT: Anyone except the three debaters.
+  EXAMPLE: !boot 2
+  NOTE: An admin's !next closes the vote early.
+
+!tiebreak 1   /   !tiebreak name
+  WHAT IT DOES: Settles a Survivor tie right away - that one is out.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !tiebreak @BigMike
+
+!stopsurvivor   (also: !stop survivor)
+  WHAT IT DOES: Calls the Survivor match off.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !stopsurvivor
+
 
 ==============================================================
 SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
@@ -491,6 +631,26 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 ONE vote.
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !gong
+
+!fire   (also: !hype)
+!cap
+  WHAT IT DOES: The crowd meter. While somebody is on the mic, type
+                !fire when they make a good point, or !cap when you
+                think it's nonsense. Once enough people have reacted
+                in the last 15 seconds (3 by default), the timer
+                posts how the room feels:
+                  [CROWD METER: 85% FIRE] Alice - 7 people reacting.
+                or, when 70% or more say cap:
+                  [CAP ALERT: Chat isn't buying it!] Alice - 80% cap
+                  from 5 people.
+                Each person counts once (their latest reaction). It
+                posts at most every 20 seconds, and starts from zero
+                for each new speaker. You can't react to yourself.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !fire
+  NOTE: To turn the meter off, untick its "On" box on Settings >
+        Commands. The two numbers (how many reactions, how often) are
+        there too.
 
 !encore
   WHAT IT DOES: A group vote to give someone a bonus. If enough
@@ -617,6 +777,22 @@ SECTION 6 - MODERATION EXTRAS
         one is still working, they're told "already looking something
         up" until the first answer is posted.
 
+!define word
+!wiki topic
+  WHAT IT DOES: Settles "what does that word even mean?" in seconds.
+                !define posts a short dictionary definition (from
+                Wiktionary). If the dictionary doesn't have it - a
+                name, a movement, a phrase - it posts Wikipedia's
+                summary instead. !wiki posts the first two sentences
+                of Wikipedia's article on a topic, with its link.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !define filibuster        !wiki electoral college
+  NOTE: Free - no key or setup needed. Only the word or topic is sent
+        to Wiktionary/Wikipedia, never who asked. One lookup at a
+        time; the same word asked again within 10 minutes is answered
+        straight away. Tick its "Admin only" box on Settings >
+        Commands and only the people on your Admins list can use it.
+
 
 ==============================================================
 AUTOMATIC - WHAT THE TIMER DOES BY ITSELF (no command needed)
@@ -680,7 +856,7 @@ A FEW IMPORTANT NOTES FOR ADMINS
        or "Everybody except admins". Set it on its own without
        touching the others - whichever combination you want.
 
-3. Each of the 24 extra commands can be switched off completely, or
+3. Each of the 26 extra commands can be switched off completely, or
    switched between "Admins only" and "Everyone", on Settings >
    Commands. The debate commands are switched on or off together on
    Settings > Debate. Use what you want, turn off what you don't.

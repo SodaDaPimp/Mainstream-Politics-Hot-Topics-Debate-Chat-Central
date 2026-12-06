@@ -267,6 +267,14 @@ New and changed
 
 Fixed
 
+  - When the timer's Paltalk dropped out of the room and joined
+    it again, the timer repeated old posts one after another
+    ("Topic pinned ...", "Nobody is on the mic to gong."). On
+    joining again, Paltalk can put the room's earlier chat back
+    into the chat, and the timer took the old commands in it
+    (!topic, !gong and the rest) for new ones. Now chat that
+    Paltalk puts back is never acted on, and the Activity tab
+    says so. Commands typed once the timer is back still work.
   - !factcheck posts came out broken. Google sometimes hands
     over a verdict as a scrap of web page cut off in the middle
     of a link (`Many of those who <a href="https://apnews`),
@@ -465,7 +473,7 @@ Removed
     the banner" is now called "Show your own picture in the
     banner".
 
-Tests: 790 automated tests pass.
+Tests: 799 automated tests pass.
 
 WHAT IS NEW IN 5.1
 --------------------------------------------------------------

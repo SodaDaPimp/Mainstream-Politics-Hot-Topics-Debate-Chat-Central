@@ -10,7 +10,7 @@ HOW THIS WORKS - READ THIS FIRST
   starting with "!".
 
 * "Admin only" means only a room admin can use it - BY DEFAULT. Each
-  of the 26 extra commands has its own switches on Settings > Commands:
+  of the 44 extra commands has its own switches on Settings > Commands:
     - an "On" switch, to turn that command off completely
     - an "Admin only" switch, to open it up to everyone in the room
   So if something below says "Admins by default" but you want anyone to
@@ -40,12 +40,19 @@ HOW THIS WORKS - READ THIS FIRST
 
 * Capitals don't matter, and these spellings work too: !autotrim,
   !auto trim, !cool-down, !fact-check, !un-pair, !un-freeze,
-  !start-pair, !pair-status, !pair me, !pair-lock.
+  !start-pair, !pair-status, !pair me, !pair-lock, !set fire,
+  !set cap, !auto-dot, !auto dot, !not guilty, !next phase,
+  !end court, !admin help.
 
 * When you connect again, everything the commands set up is forgotten:
   pairings, debates, the topic, !mode, !vibe, !grace, !auto-trim,
   cooldowns, held spots, votes. A command never changes your saved
-  settings.
+  settings, except !setfire, !setcap and !autodot, which are saved
+  like the Settings page.
+
+* What is done to somebody is said in the room with who did it:
+  "Alice had 10 seconds taken off by Mod - 1:55 left.", "Alice was cut
+  by Mod.", "Alice: 1 cap - 2 more for EARLY DOUBT (by Mod)".
 
 * [sec] or a number in brackets means "seconds" and is always
   optional unless the example says otherwise.
@@ -65,8 +72,10 @@ HOW THIS WORKS - READ THIS FIRST
       may be used by the person speaking; !bump is for admins.
     - !freeze stops every clock. A debate's !pause stops only the
       speaker's clock.
-    - !boost and !dock add or take time on a normal turn. During a debate
-      use !add and !sub.
+    - !boost and !dock add or take time on the turn on the mic now.
+      !change, !add and !subtract change somebody's own limit on the
+      timed list, for every turn. During a debate, !add and !sub with no
+      name change the debate's turn.
     - !mode sets a whole time preset (limit, warning, time check). !vibe
       stretches or shrinks whatever limit is in use. "!mode chill" (a
       10-minute limit) is not "!vibe chill" (30% longer).
@@ -174,6 +183,50 @@ SECTION 2 - RUNNING THE MIC & THE QUEUE
   EXAMPLE: !dock 15
   NOTE: 1 to 120 seconds. With no number it is 15. In a debate, use
         !sub instead.
+
+!limit @name
+  WHAT IT DOES: Puts somebody on the timed list (Settings > Admins,
+                Personal time limits) with the room's time limit, so
+                !change, !add and !subtract can change their time.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !limit @BigMike
+           !limit @BigMike off   (takes them off the list)
+           !limit                (posts the whole list)
+  NOTE: Saved on Settings > Admins. Admins are never timed, so they
+        can't be put on it. Put @ in front of somebody who isn't in
+        the room.
+
+!change @name 5:00
+  WHAT IT DOES: Sets that person's own time limit to exactly the time
+                typed, and puts them on the timed list if they aren't
+                on it yet.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !change @BigMike 5:00
+           !change @Bob 90s
+  NOTE: 10 seconds to 1 hour (300, 5:00, 90s, 2 min or 1 hour). It
+        counts at once - for the turn they are on the mic now too -
+        and for every turn after. "!limit @name 5:00" does the same.
+
+!add @name 60
+  WHAT IT DOES: Gives that person 60 more seconds on their own time
+                limit (the timed list).
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !add @BigMike 60
+           !add @Bob 2 min
+  NOTE: 1 to 3600 seconds (1 hour). Somebody not on the list yet
+        starts from the room's limit and is put on it. A limit is
+        never more than 1 hour. During a debate, !add 30 with no
+        name changes the debate's turn instead.
+
+!subtract @name 60
+  WHAT IT DOES: Takes 60 seconds off that person's own time limit (the
+                timed list).
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !subtract @BigMike 60
+           !sub @Bob 30
+  NOTE: 1 to 3600 seconds (1 hour). A limit is never under 10
+        seconds. If they are on the mic and their new limit is
+        already used up, their time is up at once.
 
 !clock
   WHAT IT DOES: Posts how much time the current speaker has left. If
@@ -356,6 +409,12 @@ Mode on.
               Rebuttal 2: 30 sec each, Closing 30 sec each.
               Warns at 15 seconds and 5 seconds left.
 
+    blitz     (~4.5 min total - three short rounds)
+              Opening 1 min each, Rebuttal 45 sec each,
+              Closing 30 sec each.
+              Warns at 15 seconds and 5 seconds left.
+              !blitz @A @B starts it at once.
+
     crossex   (~12 min total - cross-examination style)
               Opening 2 min each, then each side gets 2 minutes to
               question the other side directly, then Closing 2 min
@@ -478,10 +537,12 @@ Mode on.
   WHAT IT DOES: Adds or takes away seconds from the current turn.
   WHO CAN USE IT: Admins only.
   EXAMPLE: !add 30
-  NOTE: 1 to 600 seconds. With no number it is 15. In a time bank
-        debate, put a name after it: "!add 30 @BigMike" gives BigMike
-        30 more seconds in his bank (no name = whoever spoke last).
-        Time given to somebody who ran out unmutes them.
+  NOTE: 1 to 3600 seconds (1 hour). With no number it is 15. In a
+        time bank debate, put a name after it: "!add 30 @BigMike"
+        gives BigMike 30 more seconds in their bank (no name =
+        whoever spoke last). Time given to somebody who ran out
+        unmutes them. Anybody else's name: their own time limit on
+        the timed list (see !add @name above).
 
 !prep
   WHAT IT DOES: Spends your side's one-time "prep time" bank (45
@@ -573,6 +634,149 @@ Settings > Debate.)
   WHO CAN USE IT: Admins only.
   EXAMPLE: !vote close
 
+--- ELO RATINGS AND WIN STREAKS ---
+
+!win @winner @loser   /   !undo
+  WHAT IT DOES: Keeps an Elo rating for every debater (everybody
+                starts at 1000). !win records who won a debate and
+                posts both new ratings in one message:
+                  MATCH RESULT: Alex def. Jordan | Elo: Alex 1016
+                  (+16), Jordan 984 (-16)
+                !undo takes the last result back, in case the wrong
+                name was typed.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !win @Alex @Jordan       !win "The Truth 101" "Debater X"
+  NOTE: You usually don't need !win: when the audience vote of a
+        one-on-one debate closes, its result goes on the Elo by
+        itself, in the same message as the winner. A tie, or a vote
+        nobody voted in, leaves the Elo as it was. There are no
+        draws. The winner gains up to 32 (more for beating somebody
+        rated higher) and the loser loses the same, but never goes
+        below 100. Win streaks are called out at 3 (HEATING UP), 5
+        (UNSTOPPABLE) and 10 (DOMINATING); beating somebody on a
+        streak of 3 or more says STREAK ENDED, and a loss puts a
+        streak back to 0. A win also gives 15 Hype Points and a loss
+        5. Put @ in front of each name or "quotes" around it, so
+        names with spaces work; the first letters of a name are
+        enough when only one name starts that way. The same two
+        people again within 10 minutes is refused, in case it was
+        typed twice. Every one of these numbers is on Settings >
+        Debate.
+
+!record [name]   /   !top   /   !h2h @a @b
+  WHAT IT DOES: !record posts somebody's rating, rank, wins-losses,
+                win percent, streak and best streak, the !fire and
+                !cap they got on their debate turns, and their Hype
+                Points - with no name, your own (also: !stats or
+                !elo). !top posts the 5 best-rated debaters who have
+                at least 3 rated debates (also: !lb). !h2h posts how
+                two people have done against each other and who won
+                the last one; with one name, it is you against them.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !record    !stats @Alex    !top    !h2h @Alex @Jordan
+  NOTE: The ratings are saved in debate_elo.json next to the program,
+        one list for each room.
+
+--- HYPE POINTS AND SABOTAGE ---
+
+!points [name]   /   !grant @name 50
+  WHAT IT DOES: Everybody has Hype Points to spend on sabotage
+                (below). !points posts how many somebody has - with
+                no name, your own (also: !pts). !grant gives
+                somebody points, or takes some away with a minus
+                number:
+                  HYPE POINTS: Mod gave Bob +50 - Bob has 50 now.
+  WHO CAN USE IT: !points anyone, !grant admins (by default).
+  EXAMPLE: !points    !points @Bob    !grant @Bob 50    !grant @Bob -20
+  NOTE: Everybody starts with 0. A debate win gives 15 points and a
+        loss 5 (for taking part), and everybody who voted in a debate
+        (!vote1 / !vote2 or !w / !l) gets 10 when its vote closes.
+        Points never go below 0.
+
+HOW SABOTAGE WORKS: during a debate turn, a listener spends Hype
+Points on the speaker. The room is told first:
+    INCOMING SABOTAGE from Ann: TIME SHAVE (-15s)! Type !shield (25
+    pts) within 5 seconds to block!
+If nobody blocks it within 5 seconds, it lands (UNBLOCKED). The
+debaters can't sabotage, there is one sabotage per turn (a blocked one
+counts too), and the points are spent either way - unless the turn
+ends before it lands; then they go back. Every price and number has
+its own box on Settings > Debate.
+
+!shave
+  WHAT IT DOES: Costs 30 points. Takes 15 seconds off the speaker's
+                turn - never leaving fewer than 10 seconds.
+  WHO CAN USE IT: Anyone but the debaters.
+  EXAMPLE: !shave
+  NOTE: Refused when the turn has 25 seconds or less left.
+
+!twist   /   !reloadtwists
+  WHAT IT DOES: Costs 40 points. Gives the speaker a random rule for
+                the rest of their turn: QUESTIONS ONLY, NO I/ME/MY,
+                3 SENTENCES, ACTUALLY, STEELMAN, NO FILLER, RAPID
+                RECEIPTS, YES/NO ONLY, ONE-SENTENCE CLOSE or DOUBLE
+                STAKES (every !fire and !cap on the speaker counts
+                twice for the rest of the turn).
+  WHO CAN USE IT: !twist anyone but the debaters; !reloadtwists
+                  admins only.
+  EXAMPLE: !twist
+  NOTE: Your own twists: put them in twists.txt next to the program,
+        one per line. {name} is replaced by the speaker's name, and a
+        line starting with # is skipped. Then type !reloadtwists (or
+        connect again) and the timer uses only yours.
+
+!ban word   /   !foul
+  WHAT IT DOES: Costs 50 points. The speaker can't say that word
+                (3 letters or more) for the rest of their turn. If
+                they say it anyway, listeners type !foul: when 3
+                different listeners have, FOUL CONFIRMED takes 2
+                votes off the speaker's side when the debate's
+                audience vote is counted.
+  WHO CAN USE IT: Anyone but the debaters.
+  EXAMPLE: !ban literally       !foul
+  NOTE: Only one foul counts per turn.
+
+!shield
+  WHAT IT DOES: Costs 25 points. Blocks the sabotage that was just
+                announced: BLOCKED, and the sender's points stay
+                spent.
+  WHO CAN USE IT: Anyone but the one who sent it and the speaker's
+                  opponent. The speaker may shield themselves.
+  EXAMPLE: !shield
+  NOTE: Not the same as the MIC SHIELD of the !fire tiers.
+
+--- TURN VOTES AND QUICK DEBATES ---
+
+!w   /   !l
+  WHAT IT DOES: Scores the debate turn that is on: !w for a good one,
+                !l for a bad one. The room sees each one:
+                  Ann gives Alice a W (1W / 0L this turn).
+                and the next turn's line says how the last turn did
+                ("Alice's Opening: 3W / 1L.").
+  WHO CAN USE IT: Anyone but the debaters.
+  EXAMPLE: !w       !l
+  NOTE: Each listener's latest vote on a turn counts. When the
+        debate's audience vote is counted, each side's W minus L
+        (less its confirmed fouls) is added to its votes, so it helps
+        decide the winner.
+
+!debate @A @B [opening rebuttal closing]   /   !blitz @A @B
+  WHAT IT DOES: Starts a three-round debate at once (opening,
+                rebuttal, closing): 3:00, 2:00 and 1:00 each, or
+                your own seconds. !blitz is 1:00, 0:45 and 0:30.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !debate @Alex @Jordan       !debate @Alex @Jordan 120 90 45
+           !blitz @Alex @Jordan
+  NOTE: Each time can be 15 to 1800 seconds.
+
+!end   /   !cancel
+  WHAT IT DOES: !end finishes the debate now and counts its vote at
+                once - the winner, the Elo and the voters' Hype
+                Points in one message. !cancel calls it off: no
+                vote, no Elo.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !end       !cancel
+
 --- SURVIVOR MODE (three debaters, odd one out) ---
 
 !survivor name1 name2 name3
@@ -617,6 +821,86 @@ Settings > Debate.)
   WHO CAN USE IT: Admins only.
   EXAMPLE: !stopsurvivor
 
+--- COURTROOM MODE (plaintiff, defendant and the jury) ---
+
+!court plaintiff defendant [topic]
+  WHAT IT DOES: Puts two people on trial, with the room as the jury.
+                It starts at once (no topic = "General Dispute"):
+                  COURT IS IN SESSION | Plaintiff: @Alice vs.
+                  Defendant: @Bob | Case: Taxes - @Alice has 60s
+                  for Opening Statement!
+                Here's how it goes:
+                  1. Opening statements - 60 seconds each, the
+                     plaintiff first, then the defendant.
+                  2. Cross-examination - 30-second turns, two
+                     rounds, back and forth. The defendant's last
+                     turn is the Final Rebuttal. If the room's !cap
+                     reaches Tier 3 here (with AUTO-DOT on), the
+                     speaker is muted for 10 seconds and the rest
+                     of the turn is skipped. When the mute ends the
+                     room is told "AUTO-UNDOT: @Alice's mute
+                     penalty has expired."
+                  3. The jury - every mic is locked and the room
+                     has 30 seconds to type !guilty or !innocent.
+                  4. The verdict - GUILTY means the plaintiff wins,
+                     INNOCENT means the defendant wins. A tied jury
+                     goes to whoever the room's !fire minus !cap
+                     liked better (a dead heat: the plaintiff).
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !court @Digital Gangster @Alice Pineapple on pizza
+  NOTE: Only the two of them may use the mic, like a debate. Each
+        clock starts when they take the mic; a turn ends when they
+        let go or the time runs out. Somebody who leaves the room
+        forfeits. The times and the rounds are on Settings > Debate.
+
+!guilty   /   !innocent   (also: !not guilty, and !p / !d)
+  WHAT IT DOES: The jury's vote, while the jury is out. !guilty is for
+                the plaintiff, !innocent for the defendant. Only your
+                latest vote counts, and the room isn't told who voted
+                what.
+  WHO CAN USE IT: Anyone except the two of them and the judge.
+  EXAMPLE: !guilty
+
+!judge name
+  WHAT IT DOES: Makes that person the judge, for this case and the
+                next ones: "JUDGE ASSIGNED: @Judy is now presiding over
+                the court!". The judge is never timed or muted and
+                doesn't vote. !judge off removes the judge.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !judge @Judy
+  NOTE: One of the two on trial can't be the judge.
+
+!objection   (also: !pause during a case)
+  WHAT IT DOES: Stops the clock: "OBJECTION! Clock paused at 34s by
+                Judge @Judy!". The speaker is muted until the ruling.
+  WHO CAN USE IT: The judge or an admin.
+  EXAMPLE: !objection
+
+!overruled   (also: !resume during a case)
+  WHAT IT DOES: The clock goes on: "OVERRULED! Clock resumed - @Alice
+                has 34s remaining." The mute comes off.
+  WHO CAN USE IT: The judge or an admin.
+  EXAMPLE: !overruled
+
+!sustained [sec]
+  WHAT IT DOES: The clock goes on, minus a penalty (10 seconds if you
+                don't type one): "SUSTAINED! -10s penalty to @Alice
+                (24s remaining)." At 0 their turn is over. It works
+                without an objection too.
+  WHO CAN USE IT: The judge or an admin.
+  EXAMPLE: !sustained       !sustained 15
+
+!nextphase   (also: !next phase, or !next during a case)
+  WHAT IT DOES: Ends the turn now. While the jury is out: the verdict
+                now.
+  WHO CAN USE IT: Admins, or the speaker for their own turn.
+  EXAMPLE: !nextphase
+
+!endcourt   (also: !end court, !court end)
+  WHAT IT DOES: Calls the case off.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !endcourt
+
 
 ==============================================================
 SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
@@ -625,43 +909,153 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
 !gong
   WHAT IT DOES: A group vote to cut whoever's on the mic. Once enough
                 DIFFERENT people type !gong within 10 seconds of each
-                other (5 by default - change the number on Settings >
-                Commands), that person is cut. After every vote, the
-                room is told how many more votes are still needed.
-                Typing it more than once yourself still only counts as
-                ONE vote.
+                other (5 by default), that person is cut. After every
+                vote, the room is told how many more votes are still
+                needed. Typing it more than once yourself still only
+                counts as ONE vote.
+  SETTINGS: The !GONG part of Settings > Commands: the votes
+            needed, the seconds the vote stays open, and who the
+            crowd's !gong works on (admins too, or not).
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !gong
 
 !fire   (also: !hype)
 !cap
-  WHAT IT DOES: The crowd meter. While somebody is on the mic, type
-                !fire when they make a good point, or !cap when you
-                think it's nonsense. Once enough people have reacted
-                in the last 15 seconds (3 by default), the timer
-                posts how the room feels:
-                  [CROWD METER: 85% FIRE] Alice - 7 people reacting.
-                or, when 70% or more say cap:
-                  [CAP ALERT: Chat isn't buying it!] Alice - 80% cap
-                  from 5 people.
-                Each person counts once (their latest reaction). It
-                posts at most every 20 seconds, and starts from zero
-                for each new speaker. You can't react to yourself.
-  WHO CAN USE IT: Anyone by default.
+  WHAT IT DOES: Crowd reactions. While somebody is on the mic -
+                timed or not, in a debate too - type !fire when
+                they make a good point, or !cap when you think it's
+                nonsense. You get one vote - a !fire or a !cap -
+                for each person on the mic; a second one isn't
+                counted. When the speaker lets go of the mic it all
+                starts over, for the next person or the same one
+                back on the mic. After each vote the room sees how
+                many more the next message needs, and who voted:
+                  Alice: 1 fire - 2 more for EARLY HYPE (by Ann)
+                The messages, at 3, 6 and 10 (each ends with who
+                voted, like "(last vote: Ann)"):
+                  3 users gave FIRE to @Alice
+                  ON FIRE - @Alice is cooking with that point!
+                  (6+ Fires)
+                  UNSTOPPABLE - The room is hyped for @Alice!
+                  (10+ Fires)
+                  3 users called CAP on @Alice
+                  MAJOR CAP - @Alice is getting checked on that
+                  point! (6+ Caps)
+                  CERTIFIED CAP - The room isn't buying it from
+                  @Alice! (10+ Caps)
+                (With emojis on: a fire or a cap in front of the
+                first, fires around ON FIRE and UNSTOPPABLE, caps
+                around MAJOR CAP, caps and sirens around CERTIFIED
+                CAP.) After CERTIFIED CAP comes AUTO-DOT: the
+                speaker is dotted off the mic and the room is told
+                  AUTO-DOT: @Alice has been muted for 15s!
+                and the timer undots them after those 15 seconds.
+                It never dots somebody on the Admins list, a
+                command admin or the debate's moderator - they get
+                only the message. A second vote
+                gets "you already used !fire on @Alice this turn."
+                The extras (each can be switched off):
+                  8 fires: FIRE BONUS: @Alice earned +10 seconds
+                  from crowd hype!
+                  10 fires: MIC SHIELD: @Alice locked in
+                  uninterrupted floor time! (until they let go of
+                  the mic, the crowd's !gong, the cap dot and CAP
+                  PENALTY don't work on them)
+                  8 caps: CAP PENALTY: @Alice lost -10 seconds
+                  from room fact-check!
+                  10 caps: RECEIPT CHECK: @Alice must back up that
+                  claim before continuing!
+                When the turn ends, the timer posts its recap, the
+                bigger count first:
+                  Turn Recap for @Alice: 12 Fires | 1 Cap
+                You can't react to your own turn, and the debaters
+                of a debate or pairing can't react at all.
+  WHO CAN USE IT: Anyone by default. !fire and !cap each have
+                  their own row on Settings > Commands: tick
+                  "Admin only" and only admins can use that one;
+                  untick it and everyone in the room can.
   EXAMPLE: !fire
-  NOTE: To turn the meter off, untick its "On" box on Settings >
-        Commands. The two numbers (how many reactions, how often) are
-        there too.
+  NOTE: To turn one off, untick its "On" box on Settings >
+        Commands. Each has its own part of that page too (!FIRE,
+        !CAP), with three numbers each, one for each tier (1 to
+        99): "!fire Tier 1 - Early Hype" (3), "!fire Tier 2 -
+        Heavy Hype" (6) and "!fire Tier 3 - Room Consensus /
+        Blowout" (10); "!cap Tier 1 - Early Doubt" (3), "!cap
+        Tier 2 - Heavy Doubt" (6) and "!cap Tier 3 - Room
+        Consensus / Blowout" (10), CERTIFIED CAP and the
+        AUTO-DOT. Each tier must be higher than the one before
+        it, or it is skipped.
+        Untick "AUTO-DOT: Tier 3 (CERTIFIED CAP) dots the speaker"
+        there (or type !autodot off) and CERTIFIED CAP is only the
+        message. "AUTO-DOT: seconds dotted" says how long the dot
+        stays (15; 0 = until an admin undots them). The
+        extras have their own ticks and numbers there: FIRE BONUS
+        (8 fires, 10 seconds), MIC SHIELD (10 fires), CAP PENALTY
+        (8 caps, 10 seconds) and RECEIPT CHECK (10 caps). To keep
+        one off admins, untick "!fire works on admins too" or
+        "!cap works on admins too" there. Admins can change the
+        tiers from the room with !setfire and !setcap (below).
+
+!setfire 3 6 10
+!setcap 3 6 10
+  WHAT IT DOES: Sets !fire's (or !cap's) three tiers from the room in
+                one command - each number higher than the one
+                before it (for !cap the third is the dot). One
+                number sets Tier 1 and the other two at twice and
+                three times it: !setcap 5 = 5 / 10 / 15. Up to 99.
+                Saved, the same as changing the numbers on Settings
+                > Commands. !fire's and !cap's are separate, so
+                !cap can be harder to reach. The room is told:
+                  [Bot] !cap tiers updated to: 5 / 10 / 15 votes.
+                Anything else gets:
+                  Usage: !setcap <tier1> [tier2] [tier3] (must be
+                  ascending, e.g., !setcap 3 6 10)
+                !setcap reset puts back 3 / 6 / 10.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !setfire 3 6 10       !setcap 5 10 15       !setcap 5
+
+!autodot on
+!autodot off
+  WHAT IT DOES: Switches AUTO-DOT - the dot at !cap's Tier 3
+                (CERTIFIED CAP) - on or off, for serious or formal
+                rounds. Saved, the same as its tick on Settings >
+                Commands. The room is told:
+                  [Bot] Auto-Dot on Max Cap is now ON (15s mute).
+                  [Bot] Auto-Dot on Max Cap is now OFF.
+                !autodot alone says which it is.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !autodot off       !autodot on
+
+!help   /   !commands
+  WHAT IT DOES: Lists every command the person may use, a few lines
+                of them: the room's line (!fire, !cap with the number
+                of caps that mutes the speaker, the jury's !guilty /
+                !innocent), then MORE (!clock, !recap, !pass, !gong,
+                !vibe, !bet, !define, !record, !points, !w / !l,
+                !shave, !twist...) and DEBATE (!challenge,
+                !vote1 / !vote2, !tally...). An admin gets every
+                command there is.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !help
+
+!adminhelp   /   !help admin   /   !help all
+  WHAT IT DOES: Posts only the judge's commands and the admins'
+                commands. !help all is the same as an admin's !help.
+  WHO CAN USE IT: Admins - and the judge of a court case, who gets the
+                  judge's line.
+  EXAMPLE: !adminhelp
 
 !encore
   WHAT IT DOES: A group vote to give someone a bonus. If enough
                 DIFFERENT people type !encore within 15 seconds of
-                somebody's turn ending (3 by default - change it on
-                Settings > Commands), that person gets 60 extra
-                seconds the next time they get back on the mic. If
-                the 15-second window has already closed, the room
+                somebody's turn ending (3 by default), that person
+                gets 60 extra seconds the next time they get back on
+                the mic. If the window has already closed, the room
                 is told that too. Nobody can vote for their own
                 encore.
+  SETTINGS: The !ENCORE part of Settings > Commands: the votes
+            needed, the extra seconds it gives, and the seconds to
+            vote after a turn ends.
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !encore
 
@@ -702,21 +1096,26 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
   WHO CAN USE IT: Admins by default.
   EXAMPLE: !cooldown @BigMike 5
   NOTE: The @ in front of the name is needed. 1 to 1440 minutes; 5 if
-        you give none. "2 hours" works too.
+        you give none. "2 hours" works too. Both numbers, whether it
+        dots them right away, whether the room is told when it's
+        over, and whether it works on admins are in the !COOLDOWN
+        part of Settings > Commands.
 
 !cooldown remove @name
   WHAT IT DOES: Ends that person's cooldown early and takes the dot off.
   WHO CAN USE IT: Admins by default.
   EXAMPLE: !cooldown remove @BigMike
 
-!topic text [sec] [how long]
-  WHAT IT DOES: Pins a topic that gets posted along with every new
-                speaker's turn - optionally with its own time limit
-                for each turn, and optionally for only so long:
-                minutes, hours or days at the end, after which it
-                clears itself and the timer posts "The pinned topic
-                was cleared." Typing "!topic" with nothing after it,
-                or "!topic clear", clears the pinned topic right away.
+!topic text [sec] [how long] [every N]
+  WHAT IT DOES: Pins a topic. The room sees "Topic pinned: ..." at
+                once, and the topic again every 10 minutes while it
+                stays pinned - not each time somebody takes the mic.
+                It can have its own time limit for each turn, and
+                stay for only so long: minutes, hours or days at the
+                end, after which it clears itself and the timer
+                posts "The pinned topic was cleared." Typing "!topic"
+                with nothing after it, or "!topic clear", clears the
+                pinned topic right away.
   WHO CAN USE IT: Admins by default.
   EXAMPLE: !topic Is pineapple on pizza okay? 90
            !topic Immigration 30 min   (clears itself after 30 minutes)
@@ -731,10 +1130,18 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
            !topic "Top 10" 45 sec      (quotes: all of it is topic)
            !topic 120                  (only changes the turn limit)
            !topic 2 hours              (only changes how long it stays)
+           !topic Guns every 15        (posted again every 15 minutes)
+           !topic every 30             (only changes how often)
+           !topic Guns every off       (posted only once)
            !topic                      (clears it)
            !topic clear                (clears it too - so do off, unpin, remove,
                                         none, stop, delete and reset)
-  NOTE: How long it stays: 1 minute to 30 days (also 30m, 2h, 3d or
+  NOTE: How often: Settings > Commands, the !TOPIC part - 3, 5, 10
+        (the default), 15, 20, 25, 30, 35, 40, 45, 50 or 60 minutes, or
+        0 = only once. A tick there also posts it each time somebody
+        new takes the mic. "every 3" to "every 60" (or "every off")
+        sets it for one topic.
+        How long it stays: 1 minute to 30 days (also 30m, 2h, 3d or
         "for 2 hours"). The turn limit is 10 to 1800 seconds; a number
         at the end is taken for it when it is in seconds ("45 sec",
         "90s"), in minutes and seconds ("2:30") or looks like one: 15
@@ -762,6 +1169,8 @@ SECTION 6 - MODERATION EXTRAS
                 into the room unless you also ban them inside Paltalk.
   WHO CAN USE IT: Admins by default.
   EXAMPLE: !slap TrollAccount99
+  NOTE: Whether the room is told, and whether it works on admins, are
+        in the !SLAP part of Settings > Commands.
 
 !factcheck your question here
   WHAT IT DOES: Looks up a claim in a database of REAL published
@@ -849,15 +1258,21 @@ A FEW IMPORTANT NOTES FOR ADMINS
 2. !cut, !cooldown, !slap and !gong are different: BY DEFAULT they work on
    ANYONE, including other admins - so a crowd can !gong an admin off
    the mic just like anyone else. If you don't want that:
-     - Untick "!cut, !cooldown and !slap work on admins too" at
-       the top of Settings > Commands to make those three leave admins
-       alone (same as !dot already does).
-     - !gong has its OWN choice right below that one, "Who the
-       crowd's !gong works on": "Everybody, admins too" (the default)
-       or "Everybody except admins". Set it on its own without
-       touching the others - whichever combination you want.
+     - Untick "!cut works on admins too", "!cooldown works on admins
+       too" or "!slap works on admins too" (one each, in the !CUT,
+       !COOLDOWN and !SLAP parts of Settings > Commands) to make that
+       command leave admins alone (same as !dot already does).
+     - !gong has its OWN choice in the !GONG part of that page,
+       "Who the crowd's !gong works on": "Everybody, admins too"
+       (the default) or "Everybody except admins". Set it on its
+       own without touching the others - whichever combination you
+       want.
+     - !fire and !cap each have their OWN box too, "!fire works on
+       admins too" and "!cap works on admins too" (on by default).
+       Untick one and that reaction doesn't count while an admin is
+       talking.
 
-3. Each of the 26 extra commands can be switched off completely, or
+3. Each of the 44 extra commands can be switched off completely, or
    switched between "Admins only" and "Everyone", on Settings >
    Commands. The debate commands are switched on or off together on
    Settings > Debate. Use what you want, turn off what you don't.

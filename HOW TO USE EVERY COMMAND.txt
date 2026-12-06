@@ -10,7 +10,7 @@ HOW THIS WORKS - READ THIS FIRST
   starting with "!".
 
 * "Admin only" means only a room admin can use it - BY DEFAULT. Each
-  of the 44 extra commands has its own switches on Settings > Commands:
+  of the 45 extra commands has its own switches on Settings > Commands:
     - an "On" switch, to turn that command off completely
     - an "Admin only" switch, to open it up to everyone in the room
   So if something below says "Admins by default" but you want anyone to
@@ -38,17 +38,27 @@ HOW THIS WORKS - READ THIS FIRST
   commands in 10 seconds; after that the timer ignores them until it
   has been quiet for a moment.
 
-* Capitals don't matter, and these spellings work too: !autotrim,
-  !auto trim, !cool-down, !fact-check, !un-pair, !un-freeze,
-  !start-pair, !pair-status, !pair me, !pair-lock, !set fire,
-  !set cap, !auto-dot, !auto dot, !not guilty, !next phase,
-  !end court, !admin help.
+* Capitals don't matter. These two-word commands work joined, with
+  a dash or with a space: !autotrim, !auto-trim and !auto trim
+  are all the same, and so are !cool-down, !fact-check, !set fire,
+  !set cap, !auto-dot, !un-pair, !un-freeze, !start-pair,
+  !pair-status, !pair me, !pair-lock, !score board, !time bank,
+  !stop survivor, !tie break, !next phase, !end court, !admin help
+  and !reload twists. These other words work too:
+    !subtract = !sub              !timed, !time limit = !limit
+    !unlimit = !remove            !hype = !fire
+    !votes = !tally               !leaderboard = !scoreboard
+    !lb = !top                    !elo, !stats = !record
+    !head-to-head = !h2h          !pts = !points
+    !wikipedia = !wiki            !definition = !define
+    !not guilty = !innocent
 
 * When you connect again, everything the commands set up is forgotten:
   pairings, debates, the topic, !mode, !vibe, !grace, !auto-trim,
   cooldowns, held spots, votes. A command never changes your saved
-  settings, except !setfire, !setcap and !autodot, which are saved
-  like the Settings page.
+  settings, except !setfire, !setcap, !autodot and the timed list
+  (!limit, !remove, !change, !add, !subtract), which are saved like
+  the Settings page.
 
 * What is done to somebody is said in the room with who did it:
   "Alice had 10 seconds taken off by Mod - 1:55 left.", "Alice was cut
@@ -195,6 +205,15 @@ SECTION 2 - RUNNING THE MIC & THE QUEUE
   NOTE: Saved on Settings > Admins. Admins are never timed, so they
         can't be put on it. Put @ in front of somebody who isn't in
         the room.
+
+!remove @name
+  WHAT IT DOES: Takes that person off the timed list, so they have the
+                room's time limit again - for the turn they are on the
+                mic now too.
+  WHO CAN USE IT: Admins by default.
+  EXAMPLE: !remove @BigMike
+  NOTE: The same as "!limit @BigMike off". Saved on Settings > Admins.
+        "!unlimit @BigMike" works too.
 
 !change @name 5:00
   WHAT IT DOES: Sets that person's own time limit to exactly the time
@@ -1115,7 +1134,9 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 end, after which it clears itself and the timer
                 posts "The pinned topic was cleared." Typing "!topic"
                 with nothing after it, or "!topic clear", clears the
-                pinned topic right away.
+                pinned topic right away. It is posted as "The Topic
+                in the room is: Guns. Limit: 2 minutes." - only
+                "The Topic in the room is" is bold.
   WHO CAN USE IT: Admins by default.
   EXAMPLE: !topic Is pineapple on pizza okay? 90
            !topic Immigration 30 min   (clears itself after 30 minutes)
@@ -1272,7 +1293,7 @@ A FEW IMPORTANT NOTES FOR ADMINS
        Untick one and that reaction doesn't count while an admin is
        talking.
 
-3. Each of the 44 extra commands can be switched off completely, or
+3. Each of the 45 extra commands can be switched off completely, or
    switched between "Admins only" and "Everyone", on Settings >
    Commands. The debate commands are switched on or off together on
    Settings > Debate. Use what you want, turn off what you don't.

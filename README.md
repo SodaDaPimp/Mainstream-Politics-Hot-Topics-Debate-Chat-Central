@@ -168,11 +168,14 @@ New and changed
     minutes instead - 3 to 60 minutes, or only once, on
     Settings > Commands - and "!topic Guns every 15" sets it
     for one topic.
+  - The topic is posted as "The Topic in the room is: Guns.
+    Limit: 2 minutes." in place of "Topic: Guns. Limit: 2
+    minutes." (only "The Topic in the room is" is bold).
   - New: the timed list from the room. !limit @name puts
     somebody on Settings > Admins, Personal time limits, with
     the room's limit; !change @name 5:00 sets their time; !add
     @name 60 and !subtract @name 60 give or take time, up to 1
-    hour. !limit @name off takes them off and !limit shows the
+    hour. !remove @name takes them off and !limit shows the
     list. Each change is saved and counts at once.
   - Clearer settings: every setting, message and command on the
     Settings pages was reworded to say plainly what it does. The
@@ -568,7 +571,7 @@ Removed
     the banner" is now called "Show your own picture in the
     banner".
 
-Tests: 927 automated tests pass.
+Tests: 930 automated tests pass.
 
 WHAT IS NEW IN 5.1
 --------------------------------------------------------------
@@ -1410,7 +1413,7 @@ then press Save.
       warnings, time's up and dot follow their own limit. Lines
       the timer can't read are listed in Activity and left out.
       From the room: !limit @name, !change @name 5:00, !add
-      @name 60, !subtract @name 60 and !limit @name off.
+      @name 60, !subtract @name 60 and !remove @name.
 
   Use the Dot list (keep everybody on it dotted)   [default: On]
       Whenever somebody on the Dot list tries the mic, raises a
@@ -1538,7 +1541,7 @@ Reset messages puts every message back to its original words.
 Commands
 ~~~~~~~~
 
-Each of the 44 extra commands has an On box and an Admin only
+Each of the 45 extra commands has an On box and an Admin only
 box (unticked = anybody in the room may use it). Press Save
 after changing them. What each command does is under ADMIN
 COMMANDS below.
@@ -2166,16 +2169,27 @@ next begins: "!pair @Digital Gangster @Soda Da Pimp 45".
 Times can be typed as 90, 90 seconds, 90s, 2 min or 1:30. A
 plain number is always seconds: 150 is 2:30, and 230 is 3:50.
 (At the end of !topic, minutes, hours and days say how long the
-topic stays pinned instead.) These spellings work too: !autotrim, !auto trim, !cool-down,
-!fact-check, !un-pair, !un-freeze, !start-pair, !pair-status,
-!pair me, !pair-lock, !set fire, !set cap, !auto-dot,
-!auto dot, !not guilty, !next phase, !end court, !admin help.
+topic stays pinned instead.)
+
+Capitals don't matter. These two-word commands work joined, with
+a dash or with a space: !autotrim, !auto-trim and !auto trim
+are all the same, and so are !cool-down, !fact-check, !set fire,
+!set cap, !auto-dot, !un-pair, !un-freeze, !start-pair,
+!pair-status, !pair me, !pair-lock, !score board, !time bank,
+!stop survivor, !tie break, !next phase, !end court, !admin help
+and !reload twists. These other words work too: !subtract
+(= !sub), !timed and !time limit (= !limit), !unlimit
+(= !remove), !hype (= !fire), !votes (= !tally), !leaderboard
+(= !scoreboard), !lb (= !top), !elo and !stats (= !record),
+!head-to-head (= !h2h), !pts (= !points), !wikipedia (= !wiki),
+!definition (= !define) and !not guilty (= !innocent).
 
 Whatever the commands set up is forgotten when you connect again
 or disconnect: pairings, debates, the topic, !mode, !vibe,
 !grace, !auto-trim, cooldowns, held spots and votes. A command
-never changes your saved settings, except !setfire, !setcap and
-!autodot, which are saved like the Settings page.
+never changes your saved settings, except !setfire, !setcap,
+!autodot and the timed list (!limit, !remove, !change, !add,
+!subtract), which are saved like the Settings page.
 
 Commands that look alike but aren't:
 
@@ -2232,6 +2246,12 @@ Commands that look alike but aren't:
         there. !limit @name off takes them off again; !limit on
         its own posts the whole list. Admins are never timed.
         Put @ in front of somebody who isn't in the room.
+
+    !remove @name                 [Admin only]
+        Takes that person off the timed list, saved there: they
+        have the room's time limit again, for a turn on the mic
+        now too. The same as !limit @name off; !unlimit @name
+        works too.
 
     !change @name 5:00            [Admin only]
         Sets that person's own time limit to exactly the time
@@ -2394,6 +2414,9 @@ Commands that look alike but aren't:
         there. "every 15" at the end sets how often for that one
         topic: !topic Guns every 15 (every off = only once;
         !topic every 15 changes only that).
+        It is posted as "The Topic in the room is: Guns.
+        Limit: 2 minutes." - only "The Topic in the room is" is
+        bold.
         The topic can be long (up to 400 letters) and have
         spaces, question marks and slashes in it:
         !topic is he going to prison today or tomorrow? yes/no

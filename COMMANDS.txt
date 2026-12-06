@@ -2,7 +2,7 @@ PALTALK MIC TIMER 6.0 - ALL CHAT COMMANDS
 ==============================================================
 
 These are typed directly in the Paltalk room's chat box. The command must
-be the whole message. Each of the 44 extra commands has its own "On"
+be the whole message. Each of the 45 extra commands has its own "On"
 switch and its own "Admin only" switch on Settings > Commands, so you can
 turn any of them off or open them up to everyone in the room. (The debate
 commands don't have those two switches: Settings > Debate switches all of
@@ -29,17 +29,25 @@ who aren't admins are answered at most once every 5 seconds. (Leave the
 message "A non-admin typed a command" on Settings > Messages empty and
 the timer doesn't answer people who may not use a command.)
 
-SPELLING: capitals don't matter, and these ways of writing a command work
-too: !autotrim, !auto trim, !cool-down, !fact-check, !un-pair,
-!un-freeze, !start-pair, !pair-status, !pair me, !pair-lock, !set fire,
-!set cap, !auto-dot, !auto dot, !not guilty, !next phase, !end court,
-!admin help.
+SPELLING: capitals don't matter. These two-word commands work joined,
+with a dash or with a space: !autotrim, !auto-trim and
+!auto trim are all the same, and so are !cool-down, !fact-check,
+!set fire, !set cap, !auto-dot, !un-pair, !un-freeze, !start-pair,
+!pair-status, !pair me, !pair-lock, !score board, !time bank,
+!stop survivor, !tie break, !next phase, !end court, !admin help and
+!reload twists. These other words work too: !subtract (= !sub),
+!timed and !time limit (= !limit), !unlimit (= !remove), !hype
+(= !fire), !votes (= !tally), !leaderboard (= !scoreboard), !lb
+(= !top), !elo and !stats (= !record), !head-to-head (= !h2h), !pts
+(= !points), !wikipedia (= !wiki), !definition (= !define) and
+!not guilty (= !innocent).
 
 A NEW CONNECTION starts clean: pairings, debates, the pinned topic, !mode,
 !vibe, !grace, !auto-trim, cooldowns, held spots and votes are forgotten
 when you connect or disconnect. Your saved settings are never changed
-by a command, except !setfire, !setcap and !autodot, which are saved
-like the Settings page.
+by a command, except !setfire, !setcap, !autodot and the timed list
+(!limit, !remove, !change, !add, !subtract), which are saved like the
+Settings page.
 
 COMMANDS THAT LOOK ALIKE BUT AREN'T:
   - !pass and !bump both move somebody to the front of the line. !pass
@@ -148,6 +156,12 @@ THE 26 EXTRA CHAT COMMANDS (Settings > Commands)
   takes them off (they have the room's limit again); "!limit" on its
   own posts the whole list. Admins are never timed, so they can't be
   put on it. Put @ in front of somebody who isn't in the room.
+  Admin only by default.
+
+!remove @name
+  Takes that person off the timed list, saved there: they have the
+  room's time limit again - for the turn they are on the mic now too.
+  The same as "!limit @name off". "!unlimit @name" works too.
   Admin only by default.
 
 !change @name 5:00
@@ -779,6 +793,8 @@ COURTROOM MODE (plaintiff, defendant and the jury)
   changes only that). It stays until "!topic" (with nothing after it)
   or "!topic clear" clears it ("!topic off", unpin, remove, none, stop,
   delete and reset clear it too).
+  It is posted as "The Topic in the room is: Guns. Limit: 2 minutes."
+  (only "The Topic in the room is" is bold).
   HOW LONG IT STAYS: minutes, hours or days at the end - "!topic Guns 30
   min", "!topic Guns 2 hours", "!topic Guns 3 days" (also 30m, 2h, 3d,
   "for 2 hours"; 1 minute to 30 days). When the time is up the topic

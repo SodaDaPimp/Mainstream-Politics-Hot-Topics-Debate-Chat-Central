@@ -10,7 +10,7 @@ HOW THIS WORKS - READ THIS FIRST
   starting with "!".
 
 * "Admin only" means only a room admin can use it - BY DEFAULT. Each
-  of the 45 extra commands has its own switches on Settings > Commands:
+  of the 46 extra commands has its own switches on Settings > Commands:
     - an "On" switch, to turn that command off completely
     - an "Admin only" switch, to open it up to everyone in the room
   So if something below says "Admins by default" but you want anyone to
@@ -1054,7 +1054,10 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 !shave, !twist...) and DEBATE (!challenge,
                 !vote1 / !vote2, !tally...). An admin gets every
                 command there is.
-  WHO CAN USE IT: Anyone by default.
+  WHO CAN USE IT: Admins only by default. Anybody else is told "only
+                  admins can use !help" and nothing is listed. Untick
+                  Admin only next to !help on Settings > Commands to
+                  open it to everyone.
   EXAMPLE: !help
 
 !adminhelp   /   !help admin   /   !help all
@@ -1193,23 +1196,96 @@ SECTION 6 - MODERATION EXTRAS
   NOTE: Whether the room is told, and whether it works on admins, are
         in the !SLAP part of Settings > Commands.
 
-!factcheck your question here
+!factcheck @your question here      (or !fc @your question here)
+  FORMAT:       Put @ in front of your question - everything after
+                the @ is read whole, however long (up to one
+                message). Without the @ the bot tells you the
+                format and looks nothing up.
   WHAT IT DOES: Looks up a claim in a database of REAL published
                 fact-checks (PolitiFact, Snopes, FactCheck.org, AP,
-                etc) and posts the verdict with a link to the
-                article. If nothing's been published on it yet, it
-                says so.
-  WHO CAN USE IT: Admins by default.
-  EXAMPLE: !factcheck is it true the moon landing was faked
+                etc) and posts three verdicts side by side (1 to 6,
+                set in Settings > Commands) - in ONE message - with
+                a link to the article. If nothing's been published
+                on it yet, it says so.
+  MORE WAYS:    !fc compare @your question
+                    up to six fact-checkers, as many as fit
+                !fc vs snopes politifact @your question
+                    two fact-checkers head to head
+                !search ap @your question
+                    one fact-checker only - see !search below
+                    (!fc --site ap @your question works too)
+                !fc img https://link-to-a-picture
+                    has anybody fact-checked this picture?
+                !fc sites   (or just !sites - see below)
+                    the site shortcuts you can use
+                !fc stats   /   !fc reload      (admins only)
+                    answers from memory vs. from Google / forget
+                    every remembered answer and reset the waits
+  WHO CAN USE IT: Admins by default. Pick "Everybody in the room,
+                  admins too" in the !FACTCHECK card of Settings >
+                  Commands to open it up.
+  EXAMPLE: !factcheck @is it true the moon landing was faked
+  EXAMPLE: !fc vs snopes reuters @moon landing faked
   SETUP REQUIRED: You need this free API key pasted into
                   Settings > Commands first, or this does nothing:
       - Fact Check Tools key: developers.google.com/fact-check/tools/api
-  NOTE: Only one !factcheck can run at a time. If someone asks while
-        one is still working, they're told "already looking something
-        up" until the first answer is posted.
+  NOTE: Each person waits 30 seconds between fact-checks, and the
+        room 3 seconds between any two. Ask again too soon and
+        you're told ONCE how long is left; after that, tries are
+        IGNORED - no reply - so nobody can spam the room. Admins
+        don't wait. Ask the same thing again (any word order) and
+        it's answered instantly from memory with [cached] on the
+        end. Up to three questions wait their turn. All of this -
+        the waits, how many fact-checkers, how long answers are
+        remembered, the site shortcuts - is in the !FACTCHECK
+        card of Settings > Commands.
 
-!define word
-!wiki topic
+!search site @your question
+  WHAT IT DOES: Fact-checks on ONE site only - the site first, then
+                @ and your question (read whole, however long). Use
+                a shortcut (type !sites to see them all) or any web
+                address.
+  EXAMPLES:     !search ap @moon landing faked
+                !search reuters @election fraud
+                !search usatoday @vaccines cause autism
+                !search cnn @what was said at the debate
+                !search snopes @sharks on the freeway
+                !search maldita.es @clima
+  WHO CAN USE IT: The same people as !factcheck (admins by default).
+  NOTE: If that site hasn't published a verdict yet, it says so. It
+        shares !factcheck's waits and remembered answers, and needs
+        the same free key.
+
+!sites
+  WHAT IT DOES: Posts every fact-check site shortcut in ONE message
+                (ap, reuters, usatoday, snopes, ...), so everybody
+                knows what they can use with !search ap
+                @question.
+                !fc sites and !search sites post the same list.
+  WHO CAN USE IT: Everybody in the room, admins too (the default).
+                  Pick "Admins only" in the !SITES card of Settings
+                  > Commands to close it.
+  EXAMPLE: !sites
+  NOTE: After the list is posted, it can't be posted again for 2
+        minutes - one cooldown for the whole room. The FIRST
+        person who tries sooner is told why and how long is left
+        (and that admins aren't affected, but everyone else is);
+        after that, every try is IGNORED - no reply to anybody
+        but admins - until the cooldown is over.
+        Admins have no cooldown (their !sites is posted at once
+        and starts none - only somebody else's list starts it,
+        for everybody who isn't an admin). The !SITES card of
+        Settings > Commands
+        sets the cooldown in minutes and seconds (2 and 0 by
+        default; 2 and 30 = 2 minutes 30 seconds; 0 and 0 =
+        none), one cooldown for the room or one each, whether
+        the first early try is told, and whether admins wait.
+
+!define @word
+!wiki @topic
+  FORMAT:       Put @ in front of the word or topic (up to 250
+                letters, read whole). Without the @ the bot tells
+                you the format and looks nothing up.
   WHAT IT DOES: Settles "what does that word even mean?" in seconds.
                 !define posts a short dictionary definition (from
                 Wiktionary). If the dictionary doesn't have it - a
@@ -1217,12 +1293,19 @@ SECTION 6 - MODERATION EXTRAS
                 summary instead. !wiki posts the first two sentences
                 of Wikipedia's article on a topic, with its link.
   WHO CAN USE IT: Anyone by default.
-  EXAMPLE: !define filibuster        !wiki electoral college
+  EXAMPLE: !define @filibuster        !wiki @electoral college
   NOTE: Free - no key or setup needed. Only the word or topic is sent
         to Wiktionary/Wikipedia, never who asked. One lookup at a
         time; the same word asked again within 10 minutes is answered
-        straight away. Tick its "Admin only" box on Settings >
-        Commands and only the people on your Admins list can use it.
+        straight away. Pick "Admins only" in the !DEFINE / !WIKI
+        card of Settings > Commands and only the people on your
+        Admins list can use it.
+  COOLDOWN: After using either one, each person waits 2 minutes
+            before using !define or !wiki again. The answer ends
+            with (Alice: !define / !wiki cooldown 2 minutes), and
+            anyone who tries sooner is told how long is left. Change
+            the time (0 = no cooldown), the note and whether admins
+            wait in the !DEFINE / !WIKI card of Settings > Commands.
 
 
 ==============================================================
@@ -1293,7 +1376,7 @@ A FEW IMPORTANT NOTES FOR ADMINS
        Untick one and that reaction doesn't count while an admin is
        talking.
 
-3. Each of the 45 extra commands can be switched off completely, or
+3. Each of the 46 extra commands can be switched off completely, or
    switched between "Admins only" and "Everyone", on Settings >
    Commands. The debate commands are switched on or off together on
    Settings > Debate. Use what you want, turn off what you don't.

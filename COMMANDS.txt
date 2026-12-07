@@ -2,7 +2,7 @@ PALTALK MIC TIMER 6.0 - ALL CHAT COMMANDS
 ==============================================================
 
 These are typed directly in the Paltalk room's chat box. The command must
-be the whole message. Each of the 45 extra commands has its own "On"
+be the whole message. Each of the 46 extra commands has its own "On"
 switch and its own "Admin only" switch on Settings > Commands, so you can
 turn any of them off or open them up to everyone in the room. (The debate
 commands don't have those two switches: Settings > Debate switches all of
@@ -826,18 +826,97 @@ COURTROOM MODE (plaintiff, defendant and the jury)
   Example: !slap BigMike
   Admin only by default.
 
-!factcheck whatever you want to know
-  Looks the claim up in Google's Fact Check Tools database, for a
-  verdict a real fact-checker (PolitiFact, Snopes, FactCheck.org, AP,
-  ...) has already published, and posts it in the room with the link
-  to their article. If nobody has published one yet, it says so.
+!factcheck @whatever you want to know      (or !fc @...)
+  The question goes after an @ and is read whole, however long (up to
+  one message). Without the @ the bot answers with the format and
+  looks nothing up.
+  Looks the claim up in Google's Fact Check Tools database, for the
+  verdicts real fact-checkers (PolitiFact, Snopes, FactCheck.org, AP,
+  ...) have already published, and posts three of them side by side
+  (1 to 6 - Settings > Commands) - all in ONE message - with the link to
+  the first one's article. If nobody has published one yet, it says so.
+  Other ways to ask:
+    !fc compare @question         up to six fact-checkers, as many as
+                                  fit in one message
+    !fc vs snopes politifact @question
+                                  two fact-checkers head to head
+    !search ap @question          one fact-checker only (see !search
+                                  below; !fc --site ap @question works
+                                  too)
+    !fc img picture-link          a check of a picture (the link must
+                                  start with http)
+    !fc sites                     the site shortcuts (same as !sites)
+    !fc stats                     admins: how many answers came from
+                                  memory and how many from Google
+    !fc reload                    admins: forget every remembered
+                                  answer and reset the waits
+  The waits: each person waits 30 seconds between fact-checks, and
+  any two in the room are 3 seconds apart. Somebody who asks again
+  too soon is told ONCE how long is left ("you're on a !factcheck
+  cooldown - you can use it again in 20 seconds"); every try after
+  that is ignored without a word, so nobody can flood the room, and
+  the Activity tab notes it. One inside the room's 3 seconds is
+  ignored without a word. Admins don't wait.
+  The same question asked again - in any word order ("is the earth
+  flat" = "flat earth") - is answered at once from memory, with
+  [cached] on the end, without asking Google: a verdict for 24 hours,
+  "nothing published yet" for an hour. Remembered answers are kept in
+  factcheck_cache.json next to the program.
+  Up to three questions wait their turn; a fourth is told !factcheck
+  is busy.
   Needs a free API key pasted into Settings > Commands:
     - Fact Check Tools: developers.google.com/fact-check/tools/api
-  Only one !factcheck can be in progress at a time - a second
-  one is turned away with "already looking something up" until the
-  first one's answer is posted.
-  Example: !factcheck is it true the moon landing was faked
-  Admin only by default.
+  Everything above is set in the !FACTCHECK card there: who can use
+  it, the waits, how many fact-checkers, how long answers are
+  remembered and the site shortcuts (one per line: ap = apnews.com).
+  Example: !factcheck @is it true the moon landing was faked
+  Example: !fc vs snopes reuters @moon landing faked
+  Admin only by default. The !FACTCHECK card's "who can use it"
+  choice opens it to everybody in the room, admins too.
+
+!search site @question
+  Fact-checks on ONE site only: the site first, then @ and the
+  question (read whole, however long). The site is one of the
+  shortcuts (!sites lists them) or any web address. The same as
+  !fc --site ap @question, easier to type.
+  Examples:
+    !search ap @moon landing faked           (AP News)
+    !search reuters @election fraud          (Reuters)
+    !search usatoday @vaccines cause autism  (USA Today)
+    !search cnn @what was said at the debate (CNN)
+    !search snopes @sharks on the freeway    (Snopes)
+    !search maldita.es @clima                (any web address)
+  If that site hasn't published a verdict yet, it says so. It shares
+  !factcheck's On and Admin only switches, its waits and its
+  remembered answers, and needs the same free key.
+
+!sites
+  Posts every fact-check site shortcut in ONE message (ap, reuters,
+  usatoday, snopes, ...), so people know what they can use with
+  !search ap @question. !fc sites and !search sites post the same
+  list.
+  The cooldown: after the list is posted it can't be posted again for
+  2 minutes - one cooldown for the whole room, so the long list isn't
+  posted over and over. Only the FIRST person who tries sooner is
+  answered - told why and how long is left ("the fact-check sites
+  were posted 1 minute ago (scroll up). To stop spam, !sites works
+  once every 2 minutes - admins aren't affected, but everyone else
+  is, so it won't answer anyone but admins until it can be used again
+  in 1 minute"). After that it answers only admins until the
+  cooldown is over; the Activity tab notes each try.
+  Admins have no cooldown: an admin's !sites is posted at once and
+  starts no cooldown. Only a list posted by somebody who isn't an
+  admin starts it, and then everybody who isn't an admin waits for it
+  to end. Admins are the people on the Admins page and the command
+  admins.
+  The !SITES card of Settings > Commands sets who can use it
+  (everybody in the room, admins too, the default - or admins only),
+  how long the cooldown is in minutes and seconds (2 and 0 by default;
+  2 and 30 = 2 minutes 30 seconds; 0 and 0 = none), one cooldown for
+  the room or one for each person, whether the first early try is
+  told, and whether admins wait.
+  Example: !sites
+  Open to everyone by default.
 
 !fire
 !cap
@@ -952,9 +1031,10 @@ COURTROOM MODE (plaintiff, defendant and the jury)
   then
     MORE: !clock | !recap | !pass @name | !hold / !back | !snipe |
     !pairme @name | !gong | !encore | !vibe chill/hype/heated | !bet
-    45 | !define word / !wiki topic | !record [name] / !stats / !top /
-    !h2h @a @b | !points [name] | !w / !l (turn vote)
-    MORE: !shave | !twist | !ban word / !foul | !shield
+    45 | !define @word / !wiki @topic | !sites | !record [name] /
+    !stats / !top / !h2h @a @b | !points [name]
+    MORE: !w / !l (turn vote) | !shave | !twist | !ban word / !foul |
+    !shield
   (whichever Settings > Commands has on and open to everyone) and,
   with Debate Mode on,
     DEBATE: !challenge @name | !accept / !decline | !pairstatus |
@@ -964,7 +1044,10 @@ COURTROOM MODE (plaintiff, defendant and the jury)
   every command there is. The number is !cap's Tier 3; with AUTO-DOT
   off it says "!cap (Flag cap/doubt)", and the jury's part is left out
   while Debate Mode is off.
-  Open to everyone by default.
+  Admin only by default: anybody else who types !help or !commands is
+  told "only admins can use !help" (now and then, never a flood) and
+  nothing is listed. Untick Admin only next to !help on Settings >
+  Commands to open them to everyone.
 
 !adminhelp
 !help admin
@@ -982,8 +1065,10 @@ COURTROOM MODE (plaintiff, defendant and the jury)
   gets the judge's line.
   Admins, and the judge.
 
-!define word
-!wiki topic
+!define @word
+!wiki @topic
+  The word or topic goes after an @ (up to 250 letters, read whole).
+  Without the @ the bot answers with the format and looks nothing up.
   !define posts a short definition of a word from Wiktionary - or, for
   a name, a movement or a phrase the dictionary hasn't got, Wikipedia's
   summary instead - so a debate doesn't stall on what a word means.
@@ -991,9 +1076,17 @@ COURTROOM MODE (plaintiff, defendant and the jury)
   topic, with its link. Free, no key needed; only the word or topic is
   sent, never who asked. The same word asked again within 10 minutes is
   answered at once. One lookup at a time.
-  Example: !define filibuster     !wiki electoral college
-  Open to everyone by default. Tick its "Admin only" box on Settings >
-  Commands and only the people on the Admins list can use it.
+  The cooldown: after using either one, each person waits 2 minutes
+  before using them again. The answer ends with a note like
+  (Alice: !define / !wiki cooldown 2 minutes), and somebody who tries
+  sooner is told in the room how long they have left. The !DEFINE /
+  !WIKI card of Settings > Commands sets the cooldown (0 = none),
+  whether the note is shown and whether admins wait (by default
+  everybody waits, admins too).
+  Example: !define @filibuster     !wiki @electoral college
+  Open to everyone by default. Pick "Admins only" in the !DEFINE /
+  !WIKI card (or tick its "Admin only" box in the list on Settings >
+  Commands) and only the people on the Admins list can use it.
 
 WHO DID IT
   What is done to somebody is said in the room, with who did it:

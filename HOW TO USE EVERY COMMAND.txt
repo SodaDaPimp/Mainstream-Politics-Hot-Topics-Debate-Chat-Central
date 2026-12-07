@@ -10,7 +10,7 @@ HOW THIS WORKS - READ THIS FIRST
   starting with "!".
 
 * "Admin only" means only a room admin can use it - BY DEFAULT. Each
-  of the 46 extra commands has its own switches on Settings > Commands:
+  of the 47 extra commands has its own switches on Settings > Commands:
     - an "On" switch, to turn that command off completely
     - an "Admin only" switch, to open it up to everyone in the room
   So if something below says "Admins by default" but you want anyone to
@@ -51,11 +51,16 @@ HOW THIS WORKS - READ THIS FIRST
     !lb = !top                    !elo, !stats = !record
     !head-to-head = !h2h          !pts = !points
     !wikipedia = !wiki            !definition = !define
-    !not guilty = !innocent
+    !not guilty = !innocent       !und = !undecided
+    !survive = !survived          !gauntlet = !hotseat
+  and the newer modes' two-word ones: !hot seat, !stop hotseat,
+  !stop gauntlet, !stop swing, !stop chess, !stop team, !top hotseat,
+  !top swing, !self test, !next q, !peek q, !clear q.
 
 * When you connect again, everything the commands set up is forgotten:
   pairings, debates, the topic, !mode, !vibe, !grace, !auto-trim,
-  cooldowns, held spots, votes. A command never changes your saved
+  cooldowns, held spots, votes, the Q&A queue's questions and a Swing
+  Meter's polls. A command never changes your saved
   settings, except !setfire, !setcap, !autodot and the timed list
   (!limit, !remove, !change, !add, !subtract), which are saved like
   the Settings page.
@@ -479,6 +484,16 @@ Mode on.
   EXAMPLE: !timebank @Digital Gangster @BigMike 4
   NOTE: "mod name" on the end adds a moderator, the same as !pair.
 
+!chess name1 name2 [time] [topic]
+  WHAT IT DOES: The same chess-clock time bank as !timebank, with a
+                topic: the opening line says "DEBATE: Alice vs Bob
+                [timebank, 5:00 each] - Topic: Gun laws." A number
+                right after the names is the time; the rest is the
+                topic.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !chess @Alice @Bob 5 Gun laws
+  NOTE: !stopchess (or !stop chess) calls it off.
+
 !challenge name [preset]
   WHAT IT DOES: Sends someone a direct 1-on-1 debate challenge (the
                 classic preset if you don't name one). They get 45
@@ -496,6 +511,25 @@ Mode on.
   WHO CAN USE IT: Admins only.
   EXAMPLE: !team A @Alice @Carol      (sets Team A)
            !team B @Bob @Dana         (sets Team B - debate starts)
+
+!team name1 name2 name3 name4 [topic]
+  WHAT IT DOES: All four at once - the first two against the last
+                two - and the tagteam debate is set up straight away,
+                with the topic in its opening line.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !team @Alice @Carol @Bob @Dana Taxes
+  NOTE: !stopteam calls it off (or clears a side set up with !team A
+        or !team B).
+
+!tag
+  WHAT IT DOES: In a running tagteam debate, the speaker's partner
+                takes over the rest of the turn at once: "TAG! Carol
+                takes over from Alice - 1:10 left. Take the mic."
+  WHO CAN USE IT: The speaker or their partner (once a turn), or an
+                  admin (any time).
+  EXAMPLE: !tag
+  NOTE: The winner of a tagteam is still picked by the room with
+        !vote1 / !vote2.
 
 !startpair
   WHAT IT DOES: Starts the debate immediately, instead of waiting for
@@ -694,7 +728,16 @@ Settings > Debate.)
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !record    !stats @Alex    !top    !h2h @Alex @Jordan
   NOTE: The ratings are saved in debate_elo.json next to the program,
-        one list for each room.
+        one list for each room. !record also shows somebody's Hot Seat
+        ("HOT SEAT: 2 stumps in 5 tries, held it 1x (stumped 1 of
+        4)") and Swing Meter ("SWING: 1 win in 2 (best +25)") records.
+
+!tophotseat   /   !topswing   (also: !topgauntlet)
+  WHAT IT DOES: !tophotseat lists the TOP GIANT SLAYERS - the most Hot
+                Seat hosts stumped. !topswing lists the TOP PERSUADERS
+                - the most Swing Meter wins. Five places each.
+  WHO CAN USE IT: Anyone by default (the same switches as !record).
+  EXAMPLE: !tophotseat    !topswing
 
 --- HYPE POINTS AND SABOTAGE ---
 
@@ -920,6 +963,137 @@ its own box on Settings > Debate.
   WHO CAN USE IT: Admins only.
   EXAMPLE: !endcourt
 
+--- HOT SEAT (one host against every challenger) ---
+
+!hotseat name [topic]   (also: !gauntlet)
+  WHAT IT DOES: Starts it at once: "HOT SEAT: Alice takes on every
+                challenger for 10:00 - Topic: Taxes. Type !join to get
+                in line: 1:30 each, then the room votes !stump or
+                !survived." The mic belongs to the host and whoever is
+                up; anybody else who takes it is dotted.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !hotseat @Digital Gangster Border security
+
+!join   /   !leave
+  WHAT IT DOES: Puts you in line, or takes you out. When nobody is up
+                you are called at once: "CHALLENGER #1: Bob vs Alice,
+                1:30. Bob, raise your hand or take the mic within 10
+                seconds." Don't show in time and you are skipped.
+                !leave during your own turn steps down.
+  WHO CAN USE IT: Anyone but the host and people who already had a
+                  turn.
+  EXAMPLE: !join
+
+!stump   /   !survived
+  WHAT IT DOES: After each turn the room votes: "TIME! Did Bob stump
+                Alice? Vote !stump or !survived - 10 seconds." Your
+                latest vote counts; a tie goes to the host. The result
+                and the next call come in one message: "STUMPED! Bob
+                stumped Alice, 4 to 2. CHALLENGER #2: ..."
+  WHO CAN USE IT: Anyone but the host and the challenger.
+  EXAMPLE: !stump
+  NOTE: A challenger still on the mic after the time (and the debate's
+        seconds to let go) is dotted.
+
+!next   /   !extend [seconds]   /   !pause   /   !resume
+  WHAT IT DOES: !next ends the turn now, closes the vote now, or skips
+                a challenger who hasn't shown. !extend gives the
+                challenger more time - 30 seconds if no number is typed
+                (!add works too, !sub takes time away). !pause and
+                !resume stop and restart every Hot Seat clock.
+  WHO CAN USE IT: The host or an admin.
+  EXAMPLE: !extend    !extend 45    !pause
+
+!stophotseat   (also: !stopgauntlet, !end, !unpair)
+  WHAT IT DOES: Ends it now. It also ends when its time runs out (a
+                turn that is on is finished first) or when the host
+                leaves the room. One message: "HOT SEAT OVER: Alice
+                faced 5 challengers - stumped 2 times, survived 3.
+                Giant slayers: Bob, Dee!"
+  WHO CAN USE IT: The host or an admin.
+  EXAMPLE: !stophotseat
+  NOTE: Every result goes on each person's !record. The times are on
+        Settings > Debate (10:00, 1:30 each, 10 seconds to vote, 10
+        seconds to show).
+
+--- SWING METER (did the debate change any minds?) ---
+
+!swing name1 name2 [topic]
+  WHAT IT DOES: The first argues PRO, the second CON. First the room
+                is polled: "Before they start, where do you stand?
+                Vote !pro, !con or !undecided - 30 seconds." Then a
+                debate of 3:00 turns, PRO first, two each (it starts
+                when both raise a hand, or !startpair), opened with
+                the first poll: "SWING BASELINE: 4 PRO, 2 CON, 1
+                undecided. DEBATE: ..." After the last turn the room
+                is polled again and the result is one message: "SWING
+                RESULT (Gun laws): PRO 40% -> 60%, CON 40% -> 30%,
+                undecided 20% -> 10% | Alice +20, Bob -10 | 2 changed
+                their minds | WINNER: Alice moved the room most!"
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !swing @Alice @Bob Gun laws
+  NOTE: A swing is the change in PRO's share (for PRO) or CON's (for
+        CON), in percentage points. It goes on each one's !record.
+
+!pro   /   !con   /   !undecided   (also: !und)
+  WHAT IT DOES: Your answer in either poll; your latest one counts.
+                Ten seconds before a poll closes the room hears how
+                many have voted.
+  WHO CAN USE IT: Anyone but the two debaters.
+  EXAMPLE: !pro
+
+!sway A   /   !sway B
+  WHAT IT DOES: During the debate: who is moving you right now (or
+                !sway @name). Each turn's line shows it: "[Round 2 -
+                PRO] Alice - 3:00. Live sway: Alice 3, Bob 1."
+  WHO CAN USE IT: Anyone but the two debaters.
+  EXAMPLE: !sway A
+
+!end   /   !stopswing   (also: !stop swing, !cancel)
+  WHAT IT DOES: !end moves it on now: the first poll closes, the
+                debate ends (the last poll opens) or the last poll
+                closes. !stopswing calls it off with no result.
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !end    !stopswing
+  NOTE: The polls, the turns and the turns each are on Settings >
+        Debate.
+
+--- AUDIENCE Q&A QUEUE ---
+
+!ask question
+  WHAT IT DOES: Puts your question for the speakers in line. Nothing
+                is posted, so the room isn't flooded; the Activity tab
+                says what was taken, or turned down and why. A @ in
+                front is fine.
+  WHO CAN USE IT: Anyone by default.
+  EXAMPLE: !ask Is the draft coming back?
+  NOTE: 15 to 140 characters, one waiting question per person, 25 at
+        most, no links, no all-capitals shouting (the numbers are on
+        Settings > Debate).
+
+!nextq   /   !peekq   /   !delq 2   /   !clearq
+  WHAT IT DOES: !nextq posts the oldest question: "AUDIENCE QUESTION
+                from Ann: Is the draft coming back? Alice and Bob,
+                take it on. (2 more waiting)" - in a debate it names
+                both sides, in the Hot Seat the host and whoever is
+                up. !peekq lists what is waiting, !delq takes one out
+                by its number, !clearq empties the line.
+  WHO CAN USE IT: Admins (and the Hot Seat's host may use !nextq).
+  EXAMPLE: !nextq    !peekq    !delq 2    !clearq
+  NOTE: They share !ask's On switch on Settings > Commands.
+
+--- CHECKING THE NEW MODES ---
+
+!selftest   (also: !self test)
+  WHAT IT DOES: A scratch copy of the timer, with a pretend room,
+                plays the Q&A queue, the Hot Seat, the Swing Meter,
+                !chess, the four-name !team and !tag. Nothing in the
+                real room is touched. The room gets one line:
+                "SELFTEST: 20 of 20 checks passed - ..." (or which
+                ones failed).
+  WHO CAN USE IT: Admins only.
+  EXAMPLE: !selftest
+
 
 ==============================================================
 SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
@@ -1051,9 +1225,9 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 of caps that mutes the speaker, the jury's !guilty /
                 !innocent), then MORE (!clock, !recap, !pass, !gong,
                 !vibe, !bet, !define, !record, !points, !w / !l,
-                !shave, !twist...) and DEBATE (!challenge,
-                !vote1 / !vote2, !tally...). An admin gets every
-                command there is.
+                !shave, !twist, !ask...) and DEBATE (!challenge,
+                !vote1 / !vote2, !tally, !join, !stump, !pro, !sway,
+                !tag...). An admin gets every command there is.
   WHO CAN USE IT: Admins only by default. Anybody else is told "only
                   admins can use !help" and nothing is listed. Untick
                   Admin only next to !help on Settings > Commands to
@@ -1066,6 +1240,14 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
   WHO CAN USE IT: Admins - and the judge of a court case, who gets the
                   judge's line.
   EXAMPLE: !adminhelp
+
+!help hotseat   /   !help swing   /   !help qa   /   !help chess   /
+!help tagteam
+  WHAT IT DOES: One line about that mode and its commands, for
+                example "HOT SEAT: !hotseat @Host [topic] (admin)
+                starts it | !join / !leave the line | ..."
+  WHO CAN USE IT: Whoever may use !help.
+  EXAMPLE: !help swing
 
 !encore
   WHAT IT DOES: A group vote to give someone a bonus. If enough
@@ -1091,14 +1273,18 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !vibe chill
 
-!bet 45
-  WHAT IT DOES: A guessing game - guess how many seconds the CURRENT
-                speaker will end up holding the mic for. Whoever
-                guessed closest gets named once that turn ends. You
-                can't bet on your own turn.
+!bet 1:50   /   !bet 150
+  WHAT IT DOES: A guessing game - guess how long the CURRENT speaker
+                will end up holding the mic for. Type it like a
+                clock: !bet 150 (or !bet 1:50) is 1 minute 50
+                seconds, !bet 300 is 3:00, !bet 45 is 45 seconds.
+                Whoever guessed closest gets named once that turn
+                ends, with how far off they were and everybody
+                else's guess. You can't bet on your own turn.
   WHO CAN USE IT: Anyone by default.
-  EXAMPLE: !bet 45
-  NOTE: Up to 7200 seconds. Betting again changes your guess.
+  EXAMPLE: !bet 150        (1 minute 50 seconds)
+  NOTE: Up to 2 hours. !bet 150s is 150 seconds. Betting again
+        changes your guess. A tie names everybody tied.
 
 !auto-trim on
 !auto-trim off
@@ -1376,7 +1562,7 @@ A FEW IMPORTANT NOTES FOR ADMINS
        Untick one and that reaction doesn't count while an admin is
        talking.
 
-3. Each of the 46 extra commands can be switched off completely, or
+3. Each of the 47 extra commands can be switched off completely, or
    switched between "Admins only" and "Everyone", on Settings >
    Commands. The debate commands are switched on or off together on
    Settings > Debate. Use what you want, turn off what you don't.

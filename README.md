@@ -17,8 +17,13 @@ A mic timer and admin helper for Paltalk chat rooms.
 | ![Timing page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Timing.jpg) | ![Commands page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Commands.jpg) |
 | **Debate** | **Admins (personal time limits)** |
 | ![Debate page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Debate.jpg) | ![Admins page](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_Admins.jpg) |
+| **Hot Seat in the room (Practice room)** | **Swing Meter in the room (Practice room)** |
+| ![A Hot Seat with an audience question](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_HotSeat.jpg) | ![A Swing Meter from the first poll to the result](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_SwingMeter.jpg) |
+| **Debate page: the Hot Seat's numbers** | **Debate page: !tag and the Q&A queue** |
+| ![Hot Seat settings](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_HotSeatSettings.jpg) | ![Q&A queue settings](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_QASettings.jpg) |
 
 CONTENTS
+  What is new in this update
   What it does
   What is new in 6.0
   What is new in 5.1
@@ -34,6 +39,65 @@ CONTENTS
   Debate / Pair Mode
   Tools tab
   Troubleshooting
+
+
+WHAT IS NEW IN THIS UPDATE
+--------------------------------------------------------------
+
+Added
+
+  - The Hot Seat (!hotseat @Host [topic], or !gauntlet): one
+    host takes on every challenger who types !join. Each
+    challenger gets a timed turn (1:30), then the room votes
+    !stump or !survived - a tie goes to the host. A called
+    challenger who doesn't show is skipped, and one who keeps
+    talking after the time is dotted. The host or an admin can
+    use !extend, !next, !pause and !resume; !stophotseat ends
+    it, and the end names the giant slayers.
+  - The Swing Meter (!swing @Pro @Con [topic]): the room votes
+    !pro, !con or !undecided before the debate and again after
+    it, and can !sway A or !sway B during it. The result is one
+    message with the percentages, each side's swing, how many
+    changed their minds and the winner. !end moves it on and
+    !stopswing calls it off.
+  - The Audience Q&A queue: !ask your question puts it in line
+    without posting anything, so the room isn't flooded.
+    Questions that are too short, too long, all capitals,
+    links, or a second one from the same person are turned
+    down quietly (the Activity tab says why). !nextq posts the
+    next one to both debaters; !peekq, !delq 2 and !clearq
+    look after the line.
+  - !chess @A @B [minutes] [topic]: the chess-clock time bank
+    with a topic. !stopchess calls it off.
+  - !team with four names sets up a 2v2 tagteam in one go, and
+    !tag hands the rest of the turn to the speaker's partner.
+    !stopteam calls it off.
+  - Leaderboards: !tophotseat (TOP GIANT SLAYERS) and !topswing
+    (TOP PERSUADERS).
+  - !help hotseat, !help swing, !help qa, !help chess and !help
+    tagteam each post that mode's commands in one line.
+  - !selftest (admin): a scratch copy of the timer plays every
+    new mode against a pretend room and posts "SELFTEST: 20 of
+    20 checks passed" - nothing in the real room is touched.
+  - Settings > Debate has 10 new numbers (the Hot Seat's times,
+    the Swing Meter's polls and turns, and the !ask limits),
+    and Settings > Commands has a new row for !ask - 47 extra
+    commands now.
+
+Changed
+
+  - !bet reads a time like a clock, the way the room does:
+    !bet 150 is 1:50 and !bet 300 is 3:00 (!bet 1:50 works
+    too, and !bet 45 is 45 seconds). The result shows how far
+    off the winner was and lists the other guesses.
+  - !record also shows somebody's Hot Seat and Swing Meter
+    records.
+  - !help's DEBATE line also lists !join, !stump, !pro, !sway
+    and !tag.
+  - README.md, COMMANDS.txt and HOW TO USE EVERY COMMAND.txt
+    explain every new command, and there are new pictures of
+    every page, the Hot Seat, the Swing Meter and their
+    settings.
 
 
 WHAT IT DOES
@@ -386,12 +450,47 @@ New and changed
     1 cap - 2 more for EARLY DOUBT (by Mod)".
   - !help lists every command the person may use (an admin
     gets every command there is), a few lines of them.
+  - !bet reads a time like a clock, the way the room does:
+    !bet 150 is 1:50, !bet 145 is 1:45 and !bet 300 is 3:00
+    (!bet 1:50 and !bet 1.50 work too; one or two digits are
+    seconds, like !bet 45, and !bet 150s is 150 seconds). The
+    result shows every guess the same way, with how far off
+    the winner was: "ZiP ZaP guessed closest to Zer0's 2:08
+    (guessed 1:50, 18 seconds off)! Other guesses: SodaDaPimp
+    1:45." A tie names everybody tied.
   - !help and !commands are now for admins only: anybody else
     is told "only admins can use !help" (now and then, never a
     flood) and nothing is listed. The judge of a court case
     still gets the judge's line from !adminhelp. Untick Admin
     only next to !help on Settings > Commands to open them to
     everyone again.
+  - The Hot Seat (!hotseat @Host [topic], or !gauntlet): one
+    host holds the mic for 10 minutes against every challenger
+    who types !join, 1:30 each. After each turn the room votes
+    !stump or !survived (a tie goes to the host). A called
+    challenger who doesn't show is skipped, one who keeps
+    talking after the time is dotted, and the end names the
+    giant slayers. !tophotseat lists the best of them.
+  - The Swing Meter (!swing @Pro @Con [topic]): the room votes
+    !pro, !con or !undecided before the debate and again after
+    it, and whoever moved the room more wins. During it the
+    room can !sway A or !sway B. !topswing lists the TOP
+    PERSUADERS. Both records show on !record.
+  - The Audience Q&A queue: !ask your question puts it in line
+    without posting anything, and an admin posts the next one
+    with !nextq, naming both debaters. !peekq, !delq 2 and
+    !clearq look after the line. Short, long, all-capitals and
+    link questions are turned down quietly.
+  - !chess @A @B [minutes] [topic]: the chess-clock time bank
+    with a topic. !team @A1 @A2 @B1 @B2 [topic] sets up a 2v2
+    tagteam in one go, and !tag hands the rest of the turn to
+    the speaker's partner. !stopchess and !stopteam call them
+    off.
+  - !help hotseat, !help swing, !help qa, !help chess and !help
+    tagteam each post that mode's commands in one line.
+  - !selftest (admin): a scratch copy of the timer plays every
+    new mode against a pretend room and the room is told how
+    many checks passed - nothing in the real room is touched.
   - Crowd reactions: while somebody is on the mic the room
     reacts with !fire and !cap - one vote each per person on
     the mic, and a fresh vote once they let go of the mic.
@@ -647,7 +746,7 @@ Removed
     the banner" is now called "Show your own picture in the
     banner".
 
-Tests: 930 automated tests pass.
+Tests: 964 automated tests pass.
 
 WHAT IS NEW IN 5.1
 --------------------------------------------------------------
@@ -1617,7 +1716,7 @@ Reset messages puts every message back to its original words.
 Commands
 ~~~~~~~~
 
-Each of the 46 extra commands has an On box and an Admin only
+Each of the 47 extra commands has an On box and an Admin only
 box (unticked = anybody in the room may use it). Press Save
 after changing them. What each command does is under ADMIN
 COMMANDS below.
@@ -1953,6 +2052,19 @@ Debate
   Court: an objection dots the speaker until the ruling
       [default: On] The dot comes off with !overruled or
       !sustained, silently. Never an admin.
+
+  Hot Seat: the host holds it for (seconds)   [default: 600]
+  Hot Seat: each challenger's turn (seconds)   [default: 90]
+  Hot Seat: the room's !stump vote (seconds)   [default: 10]
+  Hot Seat: a called challenger must show within (s)
+      [default: 10] Raising a hand or taking the mic counts.
+  Swing Meter: each poll, before and after (seconds)
+      [default: 30]
+  Swing Meter: each turn (seconds)   [default: 180]
+  Swing Meter: turns each debater gets   [default: 2]
+  !ask: shortest question (characters)   [default: 15]
+  !ask: longest question (characters)   [default: 140]
+  !ask: questions that may wait at once   [default: 25]
 
   The audience vote records the debate's Elo result by itself
       [default: On] When the vote of a one-on-one debate
@@ -2329,11 +2441,16 @@ and !reload twists. These other words work too: !subtract
 (= !remove), !hype (= !fire), !votes (= !tally), !leaderboard
 (= !scoreboard), !lb (= !top), !elo and !stats (= !record),
 !head-to-head (= !h2h), !pts (= !points), !wikipedia (= !wiki),
-!definition (= !define) and !not guilty (= !innocent).
+!definition (= !define) and !not guilty (= !innocent). The
+newer modes' too: !hot seat, !stop hotseat, !stop gauntlet,
+!stop swing, !stop chess, !stop team, !top hotseat, !top swing,
+!self test, !next q, !peek q and !clear q; !und (= !undecided)
+and !survive (= !survived).
 
 Whatever the commands set up is forgotten when you connect again
 or disconnect: pairings, debates, the topic, !mode, !vibe,
-!grace, !auto-trim, cooldowns, held spots and votes. A command
+!grace, !auto-trim, cooldowns, held spots and votes - and the
+Q&A queue's questions and a Swing Meter's polls. A command
 never changes your saved settings, except !setfire, !setcap,
 !autodot and the timed list (!limit, !remove, !change, !add,
 !subtract), which are saved like the Settings page.
@@ -2528,10 +2645,13 @@ Commands that look alike but aren't:
         !topic time limit still pinned from earlier, for the
         same reason as !mode.
 
-    !bet 45                       [Everyone]
-        Guess how many seconds the current speaker will hold
-        the mic; the closest guess is named when they finish.
-        Nobody can bet on their own turn.
+    !bet 1:50  /  !bet 150        [Everyone]
+        Guess how long the current speaker will hold the mic,
+        like a clock: !bet 150 (or !bet 1:50) is 1 minute 50
+        seconds, !bet 300 is 3:00, !bet 45 is 45 seconds. When
+        they finish, the closest guess is named with how far
+        off it was, and the other guesses are listed. Nobody
+        can bet on their own turn.
 
     !auto-trim on|off             [Admin only]
         While on, shortens every new turn by 20 seconds whenever
@@ -2692,8 +2812,9 @@ Commands that look alike but aren't:
         !twist, !ban, !shield... - whichever Settings > Commands
         has on and open to everyone) and, with Debate Mode on,
         "DEBATE:" (!challenge, !pairstatus, !vote1 / !vote2,
-        !tally, !scoreboard...). An admin also gets the judge's
-        line and the admins' lines - every command there is.
+        !tally, !scoreboard, !join, !stump, !pro, !sway,
+        !tag...). An admin also gets the judge's line and the
+        admins' lines - every command there is.
         The number is !cap's Tier 3; with AUTO-DOT off it says
         "!cap (Flag cap/doubt)".
 
@@ -2708,6 +2829,11 @@ Commands that look alike but aren't:
         !help all is the same as an admin's !help. The judge of
         a court case may use it too and gets the judge's line.
 
+    !help hotseat / swing / qa / chess / tagteam  [as !help]
+        That mode's commands, in one line: "HOT SEAT: !hotseat
+        @Host [topic] (admin) starts it | !join / !leave the
+        line | !stump or !survived after each turn | ..."
+
     !define @word  /  !wiki @topic  [Everyone]
         The word or topic goes after an @: !define @filibuster,
         !wiki @Electoral College.
@@ -2719,6 +2845,32 @@ Commands that look alike but aren't:
         asked. Each person then waits 2 minutes before using
         either again. Tick Admin only (Settings > Commands) to
         keep it to the Admins list.
+
+    !ask question  [Everyone]
+        A question for the speakers waits in line. Nothing is
+        posted, so the room isn't flooded; the Activity tab
+        says what was taken, or turned down and why. A @ in
+        front is fine. 15 to 140 characters, one waiting
+        question per person, 25 at most, no links and no
+        all-capitals shouting (Settings > Debate).
+
+    !nextq  /  !peekq  /  !delq 2  /  !clearq  [Admin only]
+        !nextq posts the oldest question: "AUDIENCE QUESTION
+        from Ann: Is the draft coming back? Alice and Bob, take
+        it on. (2 more waiting)" - in a debate it names both
+        sides, in the Hot Seat the host and whoever is up (the
+        Hot Seat's host may use !nextq too). !peekq lists what
+        is waiting, !delq takes one out by its number, !clearq
+        empties the line. They share !ask's On box; the Admin
+        only box is !ask's alone.
+
+    !selftest  [Admin only]
+        Checks the newer modes without touching the room: a
+        scratch copy of the timer with a pretend room plays the
+        Q&A queue, the Hot Seat, the Swing Meter, !chess, the
+        four-name !team and !tag, then posts one line:
+        "SELFTEST: 20 of 20 checks passed - ..." (or which
+        ones failed).
 
 Admins and the extra commands: !cut, !cooldown and !slap work on
 an admin too unless you untick that command's own "works on
@@ -2747,6 +2899,9 @@ below. Plain !pair / !pairme / !accept / !decline work with or
 without Debate Mode on, and a plain flat-seconds pairing ("!pair
 name1 name2 45") still works while Debate Mode is on. With it
 off, an admin who types a debate command is told so.
+
+The Hot Seat, the Swing Meter, !chess, the four-name !team and
+!tag belong to Debate Mode too; they are further down.
 
 Starting a debate
 
@@ -2803,6 +2958,11 @@ Starting a debate
         typed = Settings > Debate. "mod name" adds a moderator,
         as with !pair.
 
+    !chess name1 name2 [time] [topic]  [Admin only]
+        The same time bank, with a topic in the opening line:
+        "DEBATE: Alice vs Bob [timebank, 5:00 each] - Topic:
+        Gun laws." !stopchess (or !stop chess) calls it off.
+
     !challenge name [preset]           [Everyone]
         Sends someone a direct 1v1 debate challenge (classic
         preset if none is named); they have 45 seconds to
@@ -2815,6 +2975,17 @@ Starting a debate
         Sets one side's two members for a 2v2 tagteam debate. As
         soon as both sides are set, the match starts
         automatically.
+
+    !team name1 name2 name3 name4 [topic]  [Admin only]
+        All four at once: the first two against the last two,
+        set up straight away. !stopteam calls it off (or clears
+        a side set up with !team A / !team B).
+
+    !tag             [The speaker or their partner, or an admin]
+        In a running tagteam the partner takes over the rest of
+        the turn: "TAG! Carol takes over from Alice - 1:10
+        left. Take the mic." Once a turn. The winner is still
+        the room's !vote1 / !vote2.
 
     !startpair                         [Admin only]
         Starts the debate right now instead of waiting for both
@@ -2955,7 +3126,10 @@ Elo ratings and win streaks
         Somebody's rating, rank, wins-losses, win percent,
         streak and best streak, the !fire and !cap they got on
         their debate turns, and their Hype Points. No name:
-        your own. Also typed !stats or !elo.
+        your own. Also typed !stats or !elo. With them, the Hot
+        Seat ("HOT SEAT: 2 stumps in 5 tries, held it 1x
+        (stumped 1 of 4)") and the Swing Meter ("SWING: 1 win in
+        2 (best +25)").
 
     !top                               [Everyone]
         The 5 best-rated debaters who have at least 3 rated
@@ -2965,10 +3139,16 @@ Elo ratings and win streaks
         How two people have done against each other, and who
         won their last one. One name: you against them.
 
+    !tophotseat  /  !topswing          [Everyone]
+        TOP GIANT SLAYERS: the most Hot Seat hosts stumped
+        (also !topgauntlet). TOP PERSUADERS: the most Swing
+        Meter wins. Five places each.
+
     The ratings are kept in debate_elo.json next to the
     program, one list for each room. On Settings > Commands
     the "win" row's Admin only box is for !win and !undo, and
-    the "record" row's for !record, !top and !h2h.
+    the "record" row's for !record, !top, !h2h, !tophotseat
+    and !topswing.
 
 Hype Points
 
@@ -3170,11 +3350,95 @@ Courtroom Mode
     The times, the rounds and the objection's dot are on
     Settings > Debate. !pairstatus says where the case is.
 
+Hot Seat
+
+    !hotseat name [topic]   (or !gauntlet)   [Admin only]
+        One host against every challenger, at once:
+          HOT SEAT: Alice takes on every challenger for 10:00 -
+          Topic: Taxes. Type !join to get in line: 1:30 each,
+          then the room votes !stump or !survived.
+        The mic belongs to the host and whoever is up; anybody
+        else who takes it is dotted.
+
+    !join  /  !leave                   [Everyone]
+        Into the line, or out of it. When nobody is up you are
+        called at once: "CHALLENGER #1: Bob vs Alice, 1:30.
+        Bob, raise your hand or take the mic within 10
+        seconds." Nobody shows in time: skipped. The host and
+        anybody who has had a turn can't join. !leave during
+        your own turn steps down.
+
+    !stump  /  !survived               [Everyone but the two]
+        After each turn: "TIME! Did Bob stump Alice? Vote !stump
+        or !survived - 10 seconds." Each person's latest vote
+        counts, and a tie goes to the host. The result and the
+        next call are one message: "STUMPED! Bob stumped Alice,
+        4 to 2. CHALLENGER #2: ..." A challenger still on the
+        mic after the time (and the debate's seconds to let
+        go) is dotted.
+
+    !next  /  !extend [s]  /  !pause  /  !resume
+                                       [The host or an admin]
+        !next ends the turn now, closes the vote now, or skips
+        a challenger who hasn't shown. !extend gives the
+        challenger 30 more seconds (or the number typed; !add
+        works too, !sub takes time away). !pause and !resume
+        stop and restart every Hot Seat clock.
+
+    !stophotseat  (or !stopgauntlet, !end, !unpair)
+                                       [The host or an admin]
+        Ends it now. The time running out ends it too - a turn
+        that is on is finished first - and so does the host
+        leaving the room. One message: "HOT SEAT OVER: Alice
+        faced 5 challengers - stumped 2 times, survived 3.
+        Giant slayers: Bob, Dee!" Every result goes on each
+        person's !record.
+
+Swing Meter
+
+    !swing name1 name2 [topic]         [Admin only]
+        The first argues PRO, the second CON. First the room is
+        polled: "SWING METER: Gun laws. Alice argues PRO, Bob
+        argues CON. Before they start, where do you stand? Vote
+        !pro, !con or !undecided - 30 seconds." Then a debate
+        of 3:00 turns, PRO first, two each (it starts when both
+        raise a hand, or !startpair), opened by the first poll:
+        "SWING BASELINE: 4 PRO, 2 CON, 1 undecided. DEBATE: ..."
+        After the last turn the room is polled again, and the
+        result is one message:
+          SWING RESULT (Gun laws): PRO 40% -> 60%, CON 40% ->
+          30%, undecided 20% -> 10% | Alice +20, Bob -10 | 2
+          changed their minds | WINNER: Alice moved the room
+          most!
+        A swing is the change in PRO's share (for PRO) or CON's
+        (for CON), in percentage points.
+
+    !pro  /  !con  /  !undecided (!und)  [Everyone but the two]
+        Your answer in either poll; your latest counts. Ten
+        seconds before a poll closes the room hears how many
+        have voted.
+
+    !sway A  /  !sway B                [Everyone but the two]
+        During the debate: who is moving you right now (or
+        !sway @name). Each turn's line shows it: "[Round 2 -
+        PRO] Alice - 3:00. Live sway: Alice 3, Bob 1."
+
+    !end  /  !stopswing  (or !stop swing, !cancel)  [Admin only]
+        !end moves it on now: the first poll closes, the debate
+        ends (the last poll opens) or the last poll closes.
+        !stopswing calls it off with no result.
+
+    The Hot Seat's and the Swing Meter's times are on Settings >
+    Debate.
+
 Names with spaces or symbols in them should be marked with @ to
 be read in full, for example:
     !pair @Digital Gangster @Soda Da Pimp classic
     !pair @Digital Gangster @Soda Da Pimp mod @Ref Erie 180
     !team A @Alice @Carol        then        !team B @Bob @Dana
+    !team @Alice @Carol @Bob @Dana Taxes
+    !hotseat @Digital Gangster Border security
+    !swing @Digital Gangster @Big Mike Gun laws
     !survivor @Digital Gangster @Alice @Big Mike
     !court @Digital Gangster @Alice Pineapple on pizza
     !voting @Digital Gangster @Big Mike 2 min

@@ -10,7 +10,7 @@ HOW THIS WORKS - READ THIS FIRST
   starting with "!".
 
 * "Admin only" means only a room admin can use it - BY DEFAULT. Each
-  of the 47 extra commands has its own switches on Settings > Commands:
+  of the 49 extra commands has its own switches on Settings > Commands:
     - an "On" switch, to turn that command off completely
     - an "Admin only" switch, to open it up to everyone in the room
   So if something below says "Admins by default" but you want anyone to
@@ -1061,10 +1061,13 @@ its own box on Settings > Debate.
 --- AUDIENCE Q&A QUEUE ---
 
 !ask question
-  WHAT IT DOES: Puts your question for the speakers in line. Nothing
-                is posted, so the room isn't flooded; the Activity tab
-                says what was taken, or turned down and why. A @ in
-                front is fine.
+  WHAT IT DOES: Puts your question for the speakers in line. The
+                question itself isn't posted, so the room isn't
+                flooded, but you get one short answer: "Ann, your
+                question is #2 in line. It goes to the speakers when
+                an admin types !nextq." - or why it wasn't taken:
+                "Bob, your question wasn't taken - it needs at least
+                15 characters." A @ in front is fine.
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !ask Is the draft coming back?
   NOTE: 15 to 140 characters, one waiting question per person, 25 at
@@ -1102,12 +1105,16 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
 !gong
   WHAT IT DOES: A group vote to cut whoever's on the mic. Once enough
                 DIFFERENT people type !gong within 10 seconds of each
-                other (5 by default), that person is cut. After every
-                vote, the room is told how many more votes are still
-                needed. Typing it more than once yourself still only
-                counts as ONE vote.
+                other (5 by default), that person is cut. The room
+                is told how many more votes are still needed - the
+                first vote at once, the ones after it named together
+                at most every 5 seconds ("Bob, Cy and Dee voted !gong
+                - 1 more !gong vote needed ..."), so a busy room
+                isn't flooded. Typing it more than once yourself
+                still only counts as ONE vote.
   SETTINGS: The !GONG part of Settings > Commands: the votes
-            needed, the seconds the vote stays open, and who the
+            needed, the seconds the vote stays open, how often the
+            count is posted (0 = after every vote), and who the
             crowd's !gong works on (admins too, or not).
   WHO CAN USE IT: Anyone by default.
   EXAMPLE: !gong
@@ -1225,7 +1232,8 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 of caps that mutes the speaker, the jury's !guilty /
                 !innocent), then MORE (!clock, !recap, !pass, !gong,
                 !vibe, !bet, !define, !record, !points, !w / !l,
-                !shave, !twist, !ask...) and DEBATE (!challenge,
+                !shave, !twist, !ask, !reuters, !apnews...) and DEBATE
+                (!challenge,
                 !vote1 / !vote2, !tally, !join, !stump, !pro, !sway,
                 !tag...). An admin gets every command there is.
   WHO CAN USE IT: Admins only by default. Anybody else is told "only
@@ -1493,6 +1501,36 @@ SECTION 6 - MODERATION EXTRAS
             the time (0 = no cooldown), the note and whether admins
             wait in the !DEFINE / !WIKI card of Settings > Commands.
 
+!reuters   /   !reuters war   /   !reuters politics
+!apnews    /   !apnews war    /   !apnews politics
+  WHAT IT DOES: Posts the newest Reuters stories (!reuters) or AP
+                stories (!apnews) on wars and on politics (US and
+                world) in one message, as many as fit (three at
+                most), always with the newest of each kind:
+                "REUTERS - LATEST ON WAR & POLITICS: WAR: Iran says
+                four oil tankers hit mines in the Strait of Hormuz
+                (17 min ago) | POLITICS: US Senate Democratic leader
+                Chuck Schumer to retire in 2028 (2 hr ago)".
+                !apnews posts "AP NEWS - LATEST ON ..." the same
+                way. Add war or politics for only that kind. Only
+                when somebody types it - it is never posted by
+                itself.
+  WHO CAN USE IT: Anyone by default. The news card of Settings >
+                  Commands has one switch for each: Off, On for
+                  admins only, or On for everybody in the room (the
+                  default).
+  EXAMPLE: !reuters    !reuters war    !apnews    !apnews politics
+  NOTE: The stories come from Google News' public feeds of Reuters'
+        world news and of AP's stories (reuters.com and apnews.com
+        turn programs away); markets and sport are left out.
+  COOLDOWN: After an answer, nobody who isn't an admin can use that
+            command again for 10 minutes (each command has its own).
+            Whoever tries sooner is told once how long is left.
+            Admins never wait, and an admin's use doesn't start the
+            cooldown for everybody else. The news card of Settings >
+            Commands sets 3, 5, 10, 15, 30, 45 or 60 minutes, and a
+            tick box makes an admin's use start it too.
+
 
 ==============================================================
 AUTOMATIC - WHAT THE TIMER DOES BY ITSELF (no command needed)
@@ -1562,7 +1600,7 @@ A FEW IMPORTANT NOTES FOR ADMINS
        Untick one and that reaction doesn't count while an admin is
        talking.
 
-3. Each of the 47 extra commands can be switched off completely, or
+3. Each of the 49 extra commands can be switched off completely, or
    switched between "Admins only" and "Everyone", on Settings >
    Commands. The debate commands are switched on or off together on
    Settings > Debate. Use what you want, turn off what you don't.

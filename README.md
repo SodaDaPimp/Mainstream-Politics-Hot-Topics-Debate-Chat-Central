@@ -21,6 +21,8 @@ A mic timer and admin helper for Paltalk chat rooms.
 | ![A Hot Seat with an audience question](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_HotSeat.jpg) | ![A Swing Meter from the first poll to the result](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_SwingMeter.jpg) |
 | **Debate page: the Hot Seat's numbers** | **Debate page: !tag and the Q&A queue** |
 | ![Hot Seat settings](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_HotSeatSettings.jpg) | ![Q&A queue settings](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_QASettings.jpg) |
+| **Reuters and AP news in the room (Practice room; Hana is an admin, the cooldown is set to 3 minutes)** | **Commands page: the news switches and the cooldown** |
+| ![Reuters and AP news answered in the room, with the cooldown](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_News.jpg) | ![The news card on Settings > Commands](https://raw.githubusercontent.com/SodaDaPimp/Mainstream-Politics-Hot-Topics-Debate-Chat-Central/refs/heads/main/Screenshot_NewsSettings.jpg) |
 
 CONTENTS
   What is new in this update
@@ -46,58 +48,58 @@ WHAT IS NEW IN THIS UPDATE
 
 Added
 
-  - The Hot Seat (!hotseat @Host [topic], or !gauntlet): one
-    host takes on every challenger who types !join. Each
-    challenger gets a timed turn (1:30), then the room votes
-    !stump or !survived - a tie goes to the host. A called
-    challenger who doesn't show is skipped, and one who keeps
-    talking after the time is dotted. The host or an admin can
-    use !extend, !next, !pause and !resume; !stophotseat ends
-    it, and the end names the giant slayers.
-  - The Swing Meter (!swing @Pro @Con [topic]): the room votes
-    !pro, !con or !undecided before the debate and again after
-    it, and can !sway A or !sway B during it. The result is one
-    message with the percentages, each side's swing, how many
-    changed their minds and the winner. !end moves it on and
-    !stopswing calls it off.
-  - The Audience Q&A queue: !ask your question puts it in line
-    without posting anything, so the room isn't flooded.
-    Questions that are too short, too long, all capitals,
-    links, or a second one from the same person are turned
-    down quietly (the Activity tab says why). !nextq posts the
-    next one to both debaters; !peekq, !delq 2 and !clearq
-    look after the line.
-  - !chess @A @B [minutes] [topic]: the chess-clock time bank
-    with a topic. !stopchess calls it off.
-  - !team with four names sets up a 2v2 tagteam in one go, and
-    !tag hands the rest of the turn to the speaker's partner.
-    !stopteam calls it off.
-  - Leaderboards: !tophotseat (TOP GIANT SLAYERS) and !topswing
-    (TOP PERSUADERS).
-  - !help hotseat, !help swing, !help qa, !help chess and !help
-    tagteam each post that mode's commands in one line.
-  - !selftest (admin): a scratch copy of the timer plays every
-    new mode against a pretend room and posts "SELFTEST: 20 of
-    20 checks passed" - nothing in the real room is touched.
-  - Settings > Debate has 10 new numbers (the Hot Seat's times,
-    the Swing Meter's polls and turns, and the !ask limits),
-    and Settings > Commands has a new row for !ask - 47 extra
-    commands now.
+  - The news: !reuters posts the newest Reuters stories on wars
+    and on politics, and !apnews the newest AP stories, in one
+    message: "REUTERS - LATEST ON WAR & POLITICS: WAR: Iran says
+    four oil tankers hit mines in the Strait of Hormuz (17 min
+    ago) | POLITICS: ...". !reuters war or !apnews politics
+    gives only that kind. Each is posted only when somebody
+    types it - never by itself. Then that command has a
+    cooldown: everybody who isn't an admin waits 10 minutes
+    (or 3, 5, 15, 30, 45 or 60 - Settings > Commands) before
+    it can be used again, and whoever tries sooner is told
+    once how long is left. Admins never wait, and an admin's
+    use doesn't start the cooldown for everybody else (a tick
+    box can change that). The stories come from Google News'
+    public feeds of Reuters' world news and AP's stories
+    (reuters.com and apnews.com turn programs away); markets
+    and sport are left out. The news card of Settings >
+    Commands has one switch for each: Off, On for admins only,
+    or On for everybody in the room (the default). The news is
+    read in the background, so the timer never waits on it.
 
 Changed
 
-  - !bet reads a time like a clock, the way the room does:
-    !bet 150 is 1:50 and !bet 300 is 3:00 (!bet 1:50 works
-    too, and !bet 45 is 45 seconds). The result shows how far
-    off the winner was and lists the other guesses.
-  - !record also shows somebody's Hot Seat and Swing Meter
-    records.
-  - !help's DEBATE line also lists !join, !stump, !pro, !sway
-    and !tag.
+  - The banner is the George Floyd mural: the whole picture
+    across the full width of the window - sharp, never
+    stretched and nothing cut off. Where the mural said "I CAN
+    BREATHE NOW", "MAINSTREAM POLITICS / HOT TOPICS DEBATE CHAT
+    CENTRAL" is sprayed on in graffiti: gold letters with a
+    dark outline, a 3-D shadow and a few drips. "SAY OUR NAMES"
+    at the top of the mural is painted out. The banner stands
+    still now: the moving debate scene, its two timers and desk
+    signs, the January 6 crowds and the news ticker are gone.
+    It is taller than the old banner, so the window is too
+    (1175 high at 100%, 1763 at 150%).
+  - !ask answers whoever asked, in one short line: "Ann, your
+    question is #2 in line." A question that isn't taken (too
+    short, too long, all capitals, a link, or a second one from
+    the same person) gets the reason: "Bob, your question
+    wasn't taken - it needs at least 15 characters." The
+    question itself still isn't posted.
+  - !gong no longer posts one message per vote. The first vote
+    is posted at once; the votes after it are named together, at
+    most every 5 seconds ("Bob, Carol and Dee voted !gong - 2
+    more !gong votes needed ..."), and the cut is posted at
+    once. In a busy room that is about half as many posts, which
+    is easier on a slow PC. The seconds are on Settings >
+    Commands (!GONG); 0 = after every vote, the old way.
+  - Settings > Commands has new rows for !reuters and !apnews -
+    49 extra commands now.
   - README.md, COMMANDS.txt and HOW TO USE EVERY COMMAND.txt
-    explain every new command, and there are new pictures of
-    every page, the Hot Seat, the Swing Meter and their
-    settings.
+    explain every command, and there are new pictures of every
+    page with the new banner, of the news in the room and of
+    the news settings.
 
 
 WHAT IT DOES
@@ -141,7 +143,8 @@ you.
     word) - which the room can block with !shield. The room
     also scores each turn with !w / !l.
   - Crowd reactions (!fire / !cap) and quick lookups (!define /
-    !wiki) for the room.
+    !wiki) for the room, and the latest news on war and politics
+    from Reuters (!reuters) and AP (!apnews).
   - A Free mic switch turns the timer off for everyone: no time
     limit, no warnings, no dots. With it off, the mic queue is
     strict: only people in the queue may take the mic. Anyone
@@ -165,51 +168,19 @@ WHAT IS NEW IN 6.0
 New and changed
 
   - A new look. Everything under the banner is black, with soft
-    glowing words and outlined cards. The banner is the debate
-    artwork across the full width of the window - sharp, never
-    stretched - and everything in it moves: the debaters at both
-    desks talk in turns, people walk up the path into the
-    Capitol, the protesters bob and pump their signs up and
-    down, their STOP THE STEAL banner ripples, a painter sprays
-    "Mainstream Politics Hot Topics Debate Chat Central" on the
-    wall word by word, the trees sway in the breeze and the flag
-    waves. (The walking dog and the people from the earlier
-    banner are gone.)
+    glowing words and outlined cards. The banner is the George
+    Floyd mural: the whole picture across the full width of the
+    window - sharp, never stretched and nothing cut off. Where
+    the mural said "I CAN BREATHE NOW", "MAINSTREAM POLITICS /
+    HOT TOPICS DEBATE CHAT CENTRAL" is sprayed on in graffiti:
+    gold letters with a dark outline, a 3-D shadow and a few
+    drips. "SAY OUR NAMES" at the top of the mural is painted
+    out. The banner stands still. It is taller than the old
+    one (the window is 1175 high at 100%, 1763 at 150%).
     Under it: the MIC QUEUE on the left, ON THE MIC in the
     middle, and a sidebar with a button for every page - Start,
     Activity, Speakers, each Settings page (General, Timing,
     Time's up, Admins, Messages, Commands, Debate) and Tools.
-  - The two timers in the banner and the signs on the two desks
-    follow the mic. While somebody is on the mic, both timers
-    count down that speaker's time (the time that is set, or
-    their personal limit) from the moment they took the mic, and
-    both desk signs read NOW SPEAKING with their name. At 0:00
-    the timers blink. While nobody is on the mic the timers stand
-    still at the time that is set, and the signs show their
-    painted words again. Somebody who is not timed (FREE MIC, or
-    an untimed admin) has their time counted up from 0:00
-    instead. With two people on the mic, the first one is on the
-    left desk and the second one on the right. This works even
-    when Windows' animations are off.
-  - The banner shows the U.S. Capitol on January 6, 2021, when
-    a crowd of Trump supporters breached the Capitol while
-    Congress was counting the electoral votes, and lawmakers and
-    staff were evacuated or sheltered in place. The Capitol's
-    West Front stands behind the debate, and both lawns are
-    packed with 160 people - no two dressed alike, in winter
-    coats, hoodies, camouflage, red caps and flags worn as
-    capes. They run, shove each other, jump, pump their fists,
-    film on their phones, wave the Stars and Stripes, Trump
-    flags and the Gadsden flag, and hold up the signs of the day
-    (STOP THE STEAL, WE THE PEOPLE, SAVE AMERICA, 1776 and more).
-    Riot police with shields hold the line on the terrace while
-    rioters shove them, climb the walls and throw things at
-    them. The police fire tear gas into the crowds: canisters
-    arc over, white clouds pour out and drift, and flash-bangs
-    go off. Fourteen people storm up the path into the tunnel
-    under the inaugural platform, some of them carrying flags.
-    A news ticker crawls along the black band on both sides of
-    the title.
   - !reboot restarts the timer from the room - handy from your
     phone when you are away from the PC. It saves every setting,
     closes, opens again by itself and connects back to the same
@@ -477,10 +448,10 @@ New and changed
     room can !sway A or !sway B. !topswing lists the TOP
     PERSUADERS. Both records show on !record.
   - The Audience Q&A queue: !ask your question puts it in line
-    without posting anything, and an admin posts the next one
-    with !nextq, naming both debaters. !peekq, !delq 2 and
-    !clearq look after the line. Short, long, all-capitals and
-    link questions are turned down quietly.
+    (the asker is told their place, or why it wasn't taken),
+    and an admin posts the next one with !nextq, naming both
+    debaters. !peekq, !delq 2 and !clearq look after the line.
+    Short, long, all-capitals and link questions aren't taken.
   - !chess @A @B [minutes] [topic]: the chess-clock time bank
     with a topic. !team @A1 @A2 @B1 @B2 [topic] sets up a 2v2
     tagteam in one go, and !tag hands the rest of the turn to
@@ -491,6 +462,16 @@ New and changed
   - !selftest (admin): a scratch copy of the timer plays every
     new mode against a pretend room and the room is told how
     many checks passed - nothing in the real room is touched.
+  - !reuters and !apnews post the newest Reuters or AP stories
+    on wars and on politics in one message - only when somebody
+    types them, never by themselves (!reuters war or !apnews
+    politics for one kind). After an answer, everybody who
+    isn't an admin waits 10 minutes (3 to 60 - Settings >
+    Commands) before that command works again; admins never
+    wait, and their answers start no cooldown.
+  - !gong names the votes after the first one together, at
+    most every 5 seconds, instead of posting one message per
+    vote.
   - Crowd reactions: while somebody is on the mic the room
     reacts with !fire and !cap - one vote each per person on
     the mic, and a fresh vote once they let go of the mic.
@@ -709,6 +690,10 @@ Fixed
 
 Removed
 
+  - The moving banner: the debate scene with its two timers and
+    the NOW SPEAKING signs on the desks, the January 6 crowds at
+    the Capitol, the painter and the news ticker. The banner is
+    now the George Floyd mural (see New and changed).
   - Gemini. !factcheck only looks a claim up in Google's Fact
     Check Tools now: a verdict a real fact-checker (PolitiFact,
     Snopes, AP, ...) has published, with the link to it. The
@@ -1200,41 +1185,19 @@ Everything under the banner is black, with soft glowing words.
 
 Top and left
 
-    Banner and your picture    : The debate banner ("Mainstream
-                                 Politics Hot Topics Debate
-                                 Chat Central"), the whole
-                                 artwork across the window.
-                                 Everything in it moves: the
-                                 debaters talk in turns, people
-                                 storm into the Capitol (January
-                                 6, 2021), the crowds riot on
-                                 both lawns - running, fighting,
-                                 filming, holding up signs and
-                                 flags, shoving the police and
-                                 climbing the walls, under tear
-                                 gas and flash-bangs - a news
-                                 ticker crawls, the
-                                 protesters wave their signs, a
-                                 painter sprays the lettering,
-                                 the trees sway and the flag
-                                 waves (it holds still if
-                                 Windows animations are off).
-                                 The two timers show whoever is
-                                 on the mic: they count down
-                                 that speaker's time (or count
-                                 it up, for somebody who is not
-                                 timed), and both desk signs
-                                 read NOW SPEAKING with their
-                                 name. With nobody on the mic
-                                 the timers stand still at the
-                                 time that is set. There is no
-                                 built-in poster: a picture of
-                                 your own can go in the
-                                 top-right corner (see "Using
-                                 your own picture" below). An
-                                 animated GIF plays at its own
-                                 speed; click it to jump to its
-                                 next picture.
+    Banner and your picture    : The George Floyd mural with
+                                 "Mainstream Politics Hot
+                                 Topics Debate Chat Central"
+                                 sprayed on it in graffiti -
+                                 the whole picture across the
+                                 window, standing still. There
+                                 is no built-in poster: a
+                                 picture of your own can go in
+                                 the top-right corner (see
+                                 "Using your own picture"
+                                 below). An animated GIF plays
+                                 at its own speed; click it to
+                                 jump to its next picture.
     Room box, Refresh, Connect : Pick your Paltalk room and
                                  connect. The button becomes
                                  Disconnect while connected.
@@ -1716,7 +1679,7 @@ Reset messages puts every message back to its original words.
 Commands
 ~~~~~~~~
 
-Each of the 47 extra commands has an On box and an Admin only
+Each of the 49 extra commands has an On box and an Admin only
 box (unticked = anybody in the room may use it). Press Save
 after changing them. What each command does is under ADMIN
 COMMANDS below.
@@ -1766,6 +1729,14 @@ COMMANDS below.
   !gong: seconds the vote stays open   [default: 10]
       Votes older than that don't count, and it starts over
       (3 to 120).
+
+  !gong: post the vote count at most every (seconds)
+      [default: 5] The first vote is posted at once; the ones
+      after it are named together, at most this often: "Bob,
+      Carol and Dee voted !gong - 2 more !gong votes needed to
+      cut Alice off the mic." The cut is always posted at once.
+      Fewer posts in a busy room, easier on a slow PC. 0 = after
+      every vote, the old way (0 to 60).
 
   Who the crowd's !gong works on [default: Everybody, admins too]
       Everybody, admins too - or Everybody except admins. Chosen
@@ -1914,6 +1885,31 @@ COMMANDS below.
       told how long is left. 0 = no cooldown. "Say the
       cooldown at the end of the answer" is ticked by default;
       "admins don't wait" is unticked (everybody waits).
+
+  !reuters / !apnews - on or off, and who
+                                  [default: On, everybody]
+      The news card: one switch for each - Off (it does
+      nothing), On for admins only (the Admins page and command
+      admins), or On for everybody in the room, admins too. The
+      same as the On and Admin only boxes of !reuters and
+      !apnews in the list of commands. The news is only ever
+      posted when somebody types one of them - never by itself.
+
+  !reuters / !apnews - the cooldown (minutes)   [default: 10]
+      3, 5, 10, 15, 30, 45 or 60 minutes. After !reuters is
+      answered, everybody who isn't an admin waits this long
+      before !reuters can be used again (!apnews has its own
+      cooldown, the same length). Whoever tries sooner is told
+      once how long is left; trying again gets nothing. Admins
+      (the Admins page and command admins) never wait.
+
+  !reuters / !apnews: an admin's use doesn't start the cooldown
+                                          [default: Ticked]
+      Ticked, an admin's !reuters or !apnews is answered without
+      starting a cooldown, so it never makes everybody else
+      wait - only an answer to somebody who isn't an admin
+      starts one. Unticked, an admin's answer starts the
+      cooldown like anybody else's.
 
   !factcheck - Fact Check Tools key   [default: Empty]
       A free key from Google's Fact Check Tools. !factcheck
@@ -2625,9 +2621,10 @@ Commands that look alike but aren't:
     !gong                         [Everyone]
         5 different people typing !gong within 10 seconds cuts
         whoever is currently on the mic. The room hears how many
-        more votes are needed. The number, the seconds and
-        whether admins can be gonged are in the !GONG part of
-        Settings > Commands.
+        more votes are needed - the votes cast close together in
+        one message, at most every 5 seconds. The number, the
+        seconds and whether admins can be gonged are in the !GONG
+        part of Settings > Commands.
 
     !encore                       [Everyone]
         3 different people typing !encore within 15 seconds of a
@@ -2809,7 +2806,8 @@ Commands that look alike but aren't:
           !innocent (Jury vote)
         then "MORE:" (!clock, !recap, !pass, !hold, !gong,
         !vibe, !bet, !define, !record, !points, !w / !l, !shave,
-        !twist, !ban, !shield... - whichever Settings > Commands
+        !twist, !ban, !shield, !reuters, !apnews... - whichever
+        Settings > Commands
         has on and open to everyone) and, with Debate Mode on,
         "DEBATE:" (!challenge, !pairstatus, !vote1 / !vote2,
         !tally, !scoreboard, !join, !stump, !pro, !sway,
@@ -2846,13 +2844,34 @@ Commands that look alike but aren't:
         either again. Tick Admin only (Settings > Commands) to
         keep it to the Admins list.
 
+    !reuters  /  !reuters war  /  !reuters politics  [Everyone]
+    !apnews  /  !apnews war  /  !apnews politics  [Everyone]
+        The newest Reuters stories (!reuters) or AP stories
+        (!apnews) on wars and politics, in one message:
+        "REUTERS - LATEST ON WAR & POLITICS: WAR: ... (21 min
+        ago) | POLITICS: ... (45 min ago)" (AP NEWS - ...), with
+        the newest of each kind. !reuters war or !apnews politics
+        gives only that kind. Then that command has a 10-minute
+        cooldown for everybody who isn't an admin (3 to 60
+        minutes on Settings > Commands); admins never wait, and
+        their use starts no cooldown. Posted only when typed,
+        never by itself. The news card of
+        Settings > Commands switches each one Off, On for admins
+        only, or On for everybody (the default).
+
     !ask question  [Everyone]
-        A question for the speakers waits in line. Nothing is
-        posted, so the room isn't flooded; the Activity tab
-        says what was taken, or turned down and why. A @ in
+        A question for the speakers waits in line. The question
+        itself isn't posted, so the room isn't flooded; whoever
+        asked gets one short answer: "Ann, your question is #2
+        in line. It goes to the speakers when an admin types
+        !nextq." - or why it wasn't taken: "Bob, your question
+        wasn't taken - it needs at least 15 characters." A @ in
         front is fine. 15 to 140 characters, one waiting
         question per person, 25 at most, no links and no
-        all-capitals shouting (Settings > Debate).
+        all-capitals shouting (Settings > Debate). Every new
+        question is answered; the same one sent again within 2
+        minutes isn't answered twice, and the Activity tab shows
+        every question.
 
     !nextq  /  !peekq  /  !delq 2  /  !clearq  [Admin only]
         !nextq posts the oldest question: "AUDIENCE QUESTION

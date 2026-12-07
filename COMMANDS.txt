@@ -2,7 +2,7 @@ PALTALK MIC TIMER 6.0 - ALL CHAT COMMANDS
 ==============================================================
 
 These are typed directly in the Paltalk room's chat box. The command must
-be the whole message. Each of the 47 extra commands has its own "On"
+be the whole message. Each of the 49 extra commands has its own "On"
 switch and its own "Admin only" switch on Settings > Commands, so you can
 turn any of them off or open them up to everyone in the room. (The debate
 commands don't have those two switches: Settings > Debate switches all of
@@ -570,11 +570,16 @@ ELO RATINGS AND HYPE POINTS
   Open to everyone by default.
 
 !ask question
-  A question for the speakers waits in line - nothing is posted, so
-  the room isn't flooded (the Activity tab says what was taken, or
-  turned down and why). A @ in front is fine. 15 to 140 characters,
-  one waiting question per person, 25 at most, no links and no
-  all-capitals shouting (the numbers are on Settings > Debate).
+  A question for the speakers waits in line. The question itself isn't
+  posted, so the room isn't flooded, but whoever asked gets one short
+  answer: "Ann, your question is #2 in line. It goes to the speakers
+  when an admin types !nextq." - or why it wasn't taken: "Bob, your
+  question wasn't taken - it needs at least 15 characters." A @ in
+  front is fine. 15 to 140 characters, one waiting question per
+  person, 25 at most, no links and no all-capitals shouting (the
+  numbers are on Settings > Debate). Every new question is answered;
+  the same one sent again within 2 minutes isn't answered twice. The
+  Activity tab shows every question.
   Example: !ask Is the draft coming back?
   Open to everyone by default.
 
@@ -885,10 +890,13 @@ SWING METER (did the debate change any minds?)
   That many different people (5 by default) typing !gong within 10
   seconds of each other (also set there, 3 to 120) cuts whoever is
   currently on the mic. Both are in the !GONG part of Settings >
-  Commands. After each vote, the room is told who voted and how many
-  more are needed - "Ann voted !gong - 4 more !gong votes needed to
-  cut Sam off the mic.", then 3, then 2, then 1 - and the last vote
-  cuts them ("The crowd gonged Sam off the mic! (last vote: Eve)"). The
+  Commands. The room is told who voted and how many more are needed -
+  "Ann voted !gong - 4 more !gong votes needed to cut Sam off the
+  mic." The first vote is posted at once; the votes after it are named
+  together, at most every 5 seconds ("Bob, Cy and Dee voted !gong - 1
+  more !gong vote needed ..."; 0 on Settings > Commands = after every
+  vote), so a busy room isn't flooded. The last vote cuts them at once
+  ("The crowd gonged Sam off the mic! (last vote: Eve)"). The
   same person voting more than once only ever counts as one vote. In a
   debate, the debater who is speaking can be gonged too. Whether admins
   can be gonged is chosen in that !GONG part too ("Who the crowd's
@@ -1203,7 +1211,8 @@ SWING METER (did the debate change any minds?)
     1:50 | !define @word / !wiki @topic | !sites | !record [name] /
     !stats / !top / !h2h @a @b / !tophotseat / !topswing
     MORE: !ask question | !points [name] | !w / !l (turn vote) |
-    !shave | !twist | !ban word / !foul | !shield
+    !shave | !twist | !ban word / !foul | !shield | !reuters [war /
+    politics] | !apnews [war / politics]
   (whichever Settings > Commands has on and open to everyone) and,
   with Debate Mode on,
     DEBATE: !challenge @name | !accept / !decline | !pairstatus |
@@ -1266,6 +1275,38 @@ SWING METER (did the debate change any minds?)
   Open to everyone by default. Pick "Admins only" in the !DEFINE /
   !WIKI card (or tick its "Admin only" box in the list on Settings >
   Commands) and only the people on the Admins list can use it.
+
+!reuters
+!reuters war
+!reuters politics
+!apnews
+!apnews war
+!apnews politics
+  Posts the newest Reuters stories (!reuters) or AP stories (!apnews)
+  on wars and on politics (US and world) in one message, as many as
+  fit (three at most), always with the newest of each kind:
+    REUTERS - LATEST ON WAR & POLITICS: WAR: Iran says four oil
+    tankers hit mines in the Strait of Hormuz (17 min ago) |
+    POLITICS: US Senate Democratic leader Chuck Schumer to retire
+    in 2028 (2 hr ago)
+  (AP NEWS - LATEST ON ... for !apnews.) Add war or politics for only
+  that kind. It is posted only when somebody types it - never by
+  itself. The stories come from Google News' public feeds of Reuters'
+  world news and of AP's stories (reuters.com and apnews.com turn
+  programs away); markets and sport are left out.
+  THE COOLDOWN: after an answer, nobody who isn't an admin can use that
+  command again for 10 minutes (each command has its own cooldown).
+  Whoever tries sooner is told once how long is left; trying again
+  gets nothing. Admins never wait, and an admin's use doesn't start the
+  cooldown for everybody else. Settings > Commands (the news card) sets
+  it to 3, 5, 10, 15, 30, 45 or 60 minutes, and has a tick box to make
+  an admin's use start the cooldown too. The news is read
+  in the background - the timer never waits on it - and what was read
+  in the last 2 minutes is used again.
+  Example: !reuters     !reuters war     !apnews     !apnews politics
+  Open to everyone by default. The news card of Settings > Commands
+  has one switch for each: Off, On for admins only, or On for
+  everybody in the room (the same as their On and Admin only boxes).
 
 WHO DID IT
   What is done to somebody is said in the room, with who did it:

@@ -103,6 +103,11 @@ Changed
     still open to everyone, switches to admins only once; to
     open it again, untick Admin only next to !vibe on Settings
     > Commands.
+  - !define posts only the definition. Some Wiktionary entries
+    end with a piece of the page's styling, which was posted
+    too ("a literary thief..mw-parser-output .defdate
+    {font-size:smaller}"); it is left out now, and the same for
+    the fact-check answers.
   - The title bar is the timer's own, so the whole title -
     "PALTALK MIC TIMER 6.0 Created by SodaDaPimp - Copyright
     SodaDaPimp 2026" - shows at every Window size, with

@@ -114,6 +114,16 @@ Changed
     still open to everyone, switches to admins only once; to
     open it again, untick Admin only next to !vibe on Settings
     > Commands.
+  - !define with several words works on the whole phrase.
+    "!define @cracker rapper" came back with Wikipedia's
+    "Cracker (British TV series)": the dictionary has no entry
+    for the phrase, and Wikipedia's best match was about one of
+    its words. Now an article is used for a phrase only when
+    its title has the phrase's words ("electoral college",
+    "Roe v Wade"); otherwise each word is defined in the one
+    message: "cracker rapper - not in the dictionary as a
+    phrase; word by word: cracker (noun): ... | rapper (noun):
+    ..." !wiki still gives Wikipedia's best match.
   - !define posts only the definition. Some Wiktionary entries
     end with a piece of the page's styling, which was posted
     too ("a literary thief..mw-parser-output .defdate
@@ -2922,7 +2932,13 @@ Commands that look alike but aren't:
         !wiki @Electoral College.
         !define posts a short definition from Wiktionary - or,
         for a name, a movement or a phrase the dictionary hasn't
-        got, Wikipedia's summary. !wiki posts the first two
+        got, Wikipedia's summary. Several words are looked up
+        as one phrase first; with no entry for it, Wikipedia is
+        used only when the article's title has those words,
+        otherwise each word is defined in the one message
+        (!define @cracker rapper: "not in the dictionary as a
+        phrase; word by word: cracker (noun): ... | rapper
+        (noun): ..."). !wiki posts the first two
         sentences of Wikipedia's article, with its link. Free,
         no key needed; only the word or topic is sent, never who
         asked. Each person then waits 2 minutes before using

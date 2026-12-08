@@ -1495,10 +1495,18 @@ SECTION 6 - MODERATION EXTRAS
                 !define posts a short dictionary definition (from
                 Wiktionary). If the dictionary doesn't have it - a
                 name, a movement, a phrase - it posts Wikipedia's
-                summary instead. !wiki posts the first two sentences
-                of Wikipedia's article on a topic, with its link.
+                summary instead. Several words are looked up as one
+                phrase first; with no entry for it, Wikipedia is
+                used only for an article whose title has those
+                words, otherwise each word is defined in one
+                message ("cracker rapper - not in the dictionary as
+                a phrase; word by word: cracker (noun): ... |
+                rapper (noun): ..."). !wiki posts the first two
+                sentences of Wikipedia's article on a topic, with
+                its link.
   WHO CAN USE IT: Anyone by default.
-  EXAMPLE: !define @filibuster        !wiki @electoral college
+  EXAMPLE: !define @filibuster        !define @cracker rapper
+           !wiki @electoral college
   NOTE: Free - no key or setup needed. Only the word or topic is sent
         to Wiktionary/Wikipedia, never who asked. One lookup at a
         time; the same word asked again within 10 minutes is answered

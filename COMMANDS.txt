@@ -1276,6 +1276,13 @@ SWING METER (did the debate change any minds?)
   !define posts a short definition of a word from Wiktionary - or, for
   a name, a movement or a phrase the dictionary hasn't got, Wikipedia's
   summary instead - so a debate doesn't stall on what a word means.
+  A phrase of several words is looked up whole first. When the
+  dictionary has no entry for it, Wikipedia's article is used only if
+  its title has the phrase's words (!define @electoral college); if
+  not, each word is defined in the one message: "cracker rapper - not
+  in the dictionary as a phrase; word by word: cracker (noun): ... |
+  rapper (noun): ..." (little words like "the" and "of" are left out,
+  at most 4 words).
   !wiki posts the first two sentences of Wikipedia's article on a
   topic, with its link. Free, no key needed; only the word or topic is
   sent, never who asked. The same word asked again within 10 minutes is
@@ -1287,7 +1294,8 @@ SWING METER (did the debate change any minds?)
   !WIKI card of Settings > Commands sets the cooldown (0 = none),
   whether the note is shown and whether admins wait (by default
   everybody waits, admins too).
-  Example: !define @filibuster     !wiki @electoral college
+  Example: !define @filibuster     !define @cracker rapper
+           !wiki @electoral college
   Open to everyone by default. Pick "Admins only" in the !DEFINE /
   !WIKI card (or tick its "Admin only" box in the list on Settings >
   Commands) and only the people on the Admins list can use it.

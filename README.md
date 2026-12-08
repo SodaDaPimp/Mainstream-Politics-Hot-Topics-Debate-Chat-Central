@@ -71,11 +71,18 @@ Added
     default), 90%, 80%, 70% or 60%. The whole window shrinks
     together - the banner, the words and the buttons - so it
     takes up less of the screen. At 70% on a screen set to
-    150%, the window is 1470 x 1234 instead of 2100 x 1763.
+    150%, the window is 1470 x 1267 instead of 2100 x 1811.
     Takes effect the next time the program starts.
 
 Changed
 
+  - The title bar is the timer's own, so the whole title -
+    "PALTALK MIC TIMER 6.0 Created by SodaDaPimp - Copyright
+    SodaDaPimp 2026" - shows at every Window size, with
+    minimize and close at its right. (Windows' own title bar
+    wrote the title at the size of the screen's text and cut
+    it off when the window was smaller.) Drag the window by
+    its title bar as before.
   - The banner is the George Floyd mural: the whole picture
     across the full width of the window - sharp, never
     stretched and nothing cut off. Where the mural said "I CAN
@@ -86,8 +93,9 @@ Changed
     still now: the moving debate scene, its two timers and desk
     signs, the January 6 crowds and the news ticker are gone.
     It is taller than the old banner, so the window is too
-    (1175 high at 100%, 1763 at 150%); Window size, on
-    Settings > General, makes the whole window smaller.
+    (1207 high at 100% with its title bar, 1811 at 150%);
+    Window size, on Settings > General, makes the whole
+    window smaller.
   - !ask answers whoever asked, in one short line: "Ann, your
     question is #2 in line." A question that isn't taken (too
     short, too long, all capitals, a link, or a second one from
@@ -183,7 +191,8 @@ New and changed
     gold letters with a dark outline, a 3-D shadow and a few
     drips. "SAY OUR NAMES" at the top of the mural is painted
     out. The banner stands still. It is taller than the old
-    one (the window is 1175 high at 100%, 1763 at 150%), and
+    one (the window is 1207 high at 100% with its title bar,
+    1811 at 150%), and
     Window size (Settings > General) shrinks the whole window
     to 90, 80, 70 or 60%.
     Under it: the MIC QUEUE on the left, ON THE MIC in the

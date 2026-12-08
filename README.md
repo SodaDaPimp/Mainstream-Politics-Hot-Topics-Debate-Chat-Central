@@ -48,6 +48,25 @@ WHAT IS NEW IN THIS UPDATE
 
 Added
 
+  - Every command gets an answer in the room. A !stump typed
+    with no Hot Seat on used to get none, and looked broken;
+    now it says why: "no Hot Seat is on right now. !stump and
+    !survived are the room's vote after each challenger's turn
+    in a Hot Seat (an admin starts one with !hotseat @Host)."
+    The same for !pro, !con, !undecided and !sway with no
+    Swing Meter poll or debate on, !extend with no Hot Seat,
+    !d with no jury out, the host or a debater voting in their
+    own vote, and a command that is switched off - which now
+    tells everybody so, not only admins ("!clock is switched
+    off in this room."). Votes and bets are answered too, in
+    one line for everybody of the last few seconds instead of
+    one line each: "Votes counted: Eve, Fay and Gus.", "Jury
+    votes counted: Ann." (never who voted what) and "Bets
+    taken: Cat (1:50) and Dan (0:45)." A vote that closed in
+    the meantime gets no such line - its result says it. The
+    limits that stop a flood stay: one answer per person every
+    20 seconds, a cooldown is told once, and the ignore list
+    gets no answer at all.
   - The news: !reuters posts the newest Reuters stories on wars
     and on politics, and !apnews the newest AP stories, in one
     message: "REUTERS - LATEST ON WAR & POLITICS: WAR: Iran says
@@ -2426,14 +2445,18 @@ Forty-one more commands, each with its own row on Settings >
 Commands: an On tick to turn that one command off without
 touching the others, and an "Admin only" tick - untick it to
 let everyone in the room use that command, not just admins.
-The defaults are shown below. Somebody who may not use a
-command, or types it wrong, gets a short answer in the room.
-Those answers are limited, so nobody can make the timer flood
-the room: somebody who isn't an admin can type 5 commands in
-10 seconds, after that the timer ignores them until it has been
-quiet for a moment; and !clock, !recap and !pairstatus asked by
-people who aren't admins are answered at most once every 5
-seconds.
+The defaults are shown below. Every command gets an answer in
+the room: somebody who may not use a command, types it wrong,
+or types it when it can't be used (a !stump with no Hot Seat
+on, a command that is switched off) gets a short answer saying
+why, and votes and bets are answered in one line every few
+seconds ("Votes counted: Eve, Fay and Gus."). Those answers are
+limited, so nobody can make the timer flood the room: one
+answer per person every 20 seconds; somebody who isn't an admin
+can type 5 commands in 10 seconds, after that the timer ignores
+them until it has been quiet for a moment; and !clock, !recap
+and !pairstatus asked by people who aren't admins are answered
+at most once every 5 seconds.
 
 A name you give a command can have spaces or symbols in it,
 exactly as Paltalk shows it, for example "!bump Digital
@@ -3357,7 +3380,9 @@ Courtroom Mode
         The jury's vote: !guilty for the plaintiff, !innocent
         (or !not guilty) for the defendant. While the jury is
         out, !p and !d work too. Each person's latest vote
-        counts, and the room isn't told who voted what.
+        counts. The room is told whose votes were counted
+        ("Jury votes counted: Eve and Fay."), never who voted
+        what.
 
     !judge name  [Admin only]
         "JUDGE ASSIGNED: @Judy is now presiding over the

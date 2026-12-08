@@ -32,11 +32,15 @@ HOW THIS WORKS - READ THIS FIRST
   230 is 3 minutes 50 seconds. (At the end of !topic, minutes, hours
   and days mean how long the topic stays pinned - see !topic.)
 
-* If somebody may not use a command, or types it wrong, the timer
-  answers them in the room. Those answers are limited, so nobody can
-  make the timer flood the room. People who aren't admins can type 5
-  commands in 10 seconds; after that the timer ignores them until it
-  has been quiet for a moment.
+* Every command gets an answer in the room. If somebody may not use a
+  command, types it wrong, or types it when it can't be used (a
+  !stump with no Hot Seat on, a command that is switched off), the
+  timer tells them why. Votes and bets are answered in one line for
+  everybody of the last few seconds: "Votes counted: Eve, Fay and
+  Gus." Those answers are limited, so nobody can make the timer flood
+  the room: one answer per person every 20 seconds, and people who
+  aren't admins can type 5 commands in 10 seconds; after that the
+  timer ignores them until it has been quiet for a moment.
 
 * Capitals don't matter. These two-word commands work joined, with
   a dash or with a space: !autotrim, !auto-trim and !auto trim
@@ -918,8 +922,9 @@ its own box on Settings > Debate.
 !guilty   /   !innocent   (also: !not guilty, and !p / !d)
   WHAT IT DOES: The jury's vote, while the jury is out. !guilty is for
                 the plaintiff, !innocent for the defendant. Only your
-                latest vote counts, and the room isn't told who voted
-                what.
+                latest vote counts. The room is told whose votes were
+                counted ("Jury votes counted: Eve and Fay."), never
+                who voted what.
   WHO CAN USE IT: Anyone except the two of them and the judge.
   EXAMPLE: !guilty
 
@@ -987,13 +992,16 @@ its own box on Settings > Debate.
 !stump   /   !survived
   WHAT IT DOES: After each turn the room votes: "TIME! Did Bob stump
                 Alice? Vote !stump or !survived - 10 seconds." Your
-                latest vote counts; a tie goes to the host. The result
-                and the next call come in one message: "STUMPED! Bob
-                stumped Alice, 4 to 2. CHALLENGER #2: ..."
+                latest vote counts; a tie goes to the host. The votes
+                are answered in one line every few seconds: "Votes
+                counted: Cat and Dee." The result and the next call
+                come in one message: "STUMPED! Bob stumped Alice, 4 to
+                2. CHALLENGER #2: ..."
   WHO CAN USE IT: Anyone but the host and the challenger.
   EXAMPLE: !stump
   NOTE: A challenger still on the mic after the time (and the debate's
-        seconds to let go) is dotted.
+        seconds to let go) is dotted. Typed when there is nothing to
+        vote on (no Hot Seat, or nobody's turn yet), it says why.
 
 !next   /   !extend [seconds]   /   !pause   /   !resume
   WHAT IT DOES: !next ends the turn now, closes the vote now, or skips

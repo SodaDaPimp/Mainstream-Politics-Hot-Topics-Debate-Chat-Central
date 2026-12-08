@@ -20,11 +20,16 @@ is always seconds: 150 is 2:30, and 230 is 3:50. (One exception: at the
 end of !topic, minutes, hours and days say how long the topic stays
 pinned - see !topic.)
 
-ANSWERS: somebody who may not use a command, or types it wrong, gets a
-short answer in the room saying so. These answers are limited, so nobody
-can make the timer flood the room. Somebody who isn't an admin can type 5
-commands in 10 seconds; after that the timer ignores them until it has
-been quiet for a moment. !clock, !recap and !pairstatus asked by people
+ANSWERS: every command gets an answer in the room. Somebody who may not
+use a command, types it wrong, or types it when it can't be used (a
+!stump with no Hot Seat on, a command that is switched off) is told why
+in a short line. A vote or a !bet is answered too, in one line for
+everybody of the last few seconds instead of one line each: "Votes
+counted: Eve, Fay and Gus." These answers are limited, so nobody can
+make the timer flood the room: one answer per person every 20 seconds,
+and somebody who isn't an admin can type 5 commands in 10 seconds;
+after that the timer ignores them until it has been quiet for a
+moment. !clock, !recap and !pairstatus asked by people
 who aren't admins are answered at most once every 5 seconds. (Leave the
 message "A non-admin typed a command" on Settings > Messages empty and
 the timer doesn't answer people who may not use a command.)
@@ -761,7 +766,8 @@ COURTROOM MODE (plaintiff, defendant and the jury)
 !innocent
   The jury's vote: !guilty for the plaintiff, !innocent (or !not
   guilty) for the defendant. While the jury is out, !p and !d work
-  too. Each person's latest vote counts; the room isn't told who voted
+  too. Each person's latest vote counts; the room is told whose votes
+  were counted ("Jury votes counted: Eve and Fay."), never who voted
   what.
   Open to everyone but the two of them and the judge.
 
@@ -820,10 +826,15 @@ HOT SEAT (one host against every challenger)
 !survived
   After each turn: "TIME! Did Bob stump Alice? Vote !stump or
   !survived - 10 seconds." Each person's latest vote counts; the host
-  and the challenger don't vote; a tie goes to the host. The result and
-  the next call are one message: "STUMPED! Bob stumped Alice, 4 to 2.
-  CHALLENGER #2: ..." A challenger still on the mic after the time (and
-  the debate's seconds to let go) is dotted.
+  and the challenger don't vote; a tie goes to the host. The votes are
+  answered in one line every few seconds: "Votes counted: Cat and
+  Dee." The result and the next call are one message: "STUMPED! Bob
+  stumped Alice, 4 to 2. CHALLENGER #2: ..." A challenger still on the
+  mic after the time (and the debate's seconds to let go) is dotted.
+  Typed when there is nothing to vote on, it says why: "no Hot Seat is
+  on right now. !stump and !survived are the room's vote after each
+  challenger's turn in a Hot Seat (an admin starts one with !hotseat
+  @Host)."
   Open to everyone but the two of them.
 
 !next

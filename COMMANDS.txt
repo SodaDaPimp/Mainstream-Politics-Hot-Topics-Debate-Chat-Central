@@ -932,7 +932,12 @@ SWING METER (did the debate change any minds?)
   heated gives 30% less and hype puts it back. Not the same as !mode
   chill. Until you connect again. The pinned topic stays,
   but a time limit of its own is switched off.
-  Open to everyone by default.
+  Admin only by default: it changes everybody's mic time, the same as
+  !mode, so one person can't cut every turn by 30%. Anybody else is
+  told "only admins can use !vibe." A settings file from before this
+  update, where !vibe was still open to everyone, switches to admins
+  only once; untick Admin only next to !vibe on Settings > Commands to
+  open it again.
 
 !bet 1:50
 !bet 150
@@ -1218,12 +1223,12 @@ SWING METER (did the debate change any minds?)
     Auto-Dot) | !guilty / !innocent (Jury vote)
   then
     MORE: !clock | !recap | !pass @name | !hold / !back | !snipe |
-    !pairme @name | !gong | !encore | !vibe chill/hype/heated | !bet
-    1:50 | !define @word / !wiki @topic | !sites | !record [name] /
-    !stats / !top / !h2h @a @b / !tophotseat / !topswing
-    MORE: !ask question | !points [name] | !w / !l (turn vote) |
-    !shave | !twist | !ban word / !foul | !shield | !reuters [war /
-    politics] | !apnews [war / politics]
+    !pairme @name | !gong | !encore | !bet 1:50 | !define @word /
+    !wiki @topic | !sites | !record [name] / !stats / !top / !h2h @a
+    @b / !tophotseat / !topswing | !ask question
+    MORE: !points [name] | !w / !l (turn vote) | !shave | !twist |
+    !ban word / !foul | !shield | !reuters [war / politics] | !apnews
+    [war / politics]
   (whichever Settings > Commands has on and open to everyone) and,
   with Debate Mode on,
     DEBATE: !challenge @name | !accept / !decline | !pairstatus |

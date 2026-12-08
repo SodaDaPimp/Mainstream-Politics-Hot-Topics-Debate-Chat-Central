@@ -1239,7 +1239,7 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 of them: the room's line (!fire, !cap with the number
                 of caps that mutes the speaker, the jury's !guilty /
                 !innocent), then MORE (!clock, !recap, !pass, !gong,
-                !vibe, !bet, !define, !record, !points, !w / !l,
+                !bet, !define, !record, !points, !w / !l,
                 !shave, !twist, !ask, !reuters, !apnews...) and DEBATE
                 (!challenge,
                 !vote1 / !vote2, !tally, !join, !stump, !pro, !sway,
@@ -1286,7 +1286,10 @@ SECTION 5 - ROOM / CROWD COMMANDS (fun stuff everyone can use)
                 than it was when !vibe was first used (or than the
                 current !mode), "heated" gives 30% less, and "hype"
                 puts it back. Lasts until you connect again.
-  WHO CAN USE IT: Anyone by default.
+  WHO CAN USE IT: Admins by default - it changes everybody's mic
+                  time, the same as !mode. Anybody else is told "only
+                  admins can use !vibe." Untick Admin only next to
+                  !vibe on Settings > Commands to open it to everyone.
   EXAMPLE: !vibe chill
 
 !bet 1:50   /   !bet 150

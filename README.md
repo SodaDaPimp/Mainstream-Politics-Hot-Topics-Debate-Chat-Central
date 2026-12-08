@@ -95,6 +95,14 @@ Added
 
 Changed
 
+  - !vibe is for admins only now. It changes everybody's mic
+    time - one "!vibe heated" cut every turn by 30% - so, like
+    !mode, it shouldn't be up to any one person in the room.
+    Anybody else is told "only admins can use !vibe." A
+    settings file from before this update, where !vibe was
+    still open to everyone, switches to admins only once; to
+    open it again, untick Admin only next to !vibe on Settings
+    > Commands.
   - The title bar is the timer's own, so the whole title -
     "PALTALK MIC TIMER 6.0 Created by SodaDaPimp - Copyright
     SodaDaPimp 2026" - shows at every Window size, with
@@ -2682,12 +2690,13 @@ Commands that look alike but aren't:
         three numbers (votes, extra seconds, seconds to vote) are
         in the !ENCORE part of Settings > Commands.
 
-    !vibe chill|hype|heated       [Everyone]
+    !vibe chill|hype|heated       [Admin only]
         Scales the mic limit relative to whatever !mode is
         currently active: chill = x1.3, hype = unchanged,
         heated = x0.7. Until you connect again. Also clears any
         !topic time limit still pinned from earlier, for the
-        same reason as !mode.
+        same reason as !mode. Admins only by default, because it
+        changes everybody's mic time.
 
     !bet 1:50  /  !bet 150        [Everyone]
         Guess how long the current speaker will hold the mic,
@@ -2852,7 +2861,7 @@ Commands that look alike but aren't:
           !cap (Flag cap - 10+ caps = Auto-Dot) | !guilty /
           !innocent (Jury vote)
         then "MORE:" (!clock, !recap, !pass, !hold, !gong,
-        !vibe, !bet, !define, !record, !points, !w / !l, !shave,
+        !bet, !define, !record, !points, !w / !l, !shave,
         !twist, !ban, !shield, !reuters, !apnews... - whichever
         Settings > Commands
         has on and open to everyone) and, with Debate Mode on,

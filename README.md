@@ -48,6 +48,17 @@ WHAT IS NEW IN THIS UPDATE
 
 Added
 
+  - Whose turn it is, and who is after them. Once the mic is
+    free, the room is told in one message: "Ann, you're up -
+    it's your turn to take the MIC! Bob is next in line." (only
+    the first part when nobody else is waiting). It is said
+    once per person, a moment after the mic is let go (so a
+    speaker's lag isn't taken for letting go), also while Free
+    mic is on - but not while a debate, a Hot Seat, a Swing
+    Meter or a !pair decides who talks next. The words are
+    "It's your turn" on Settings > Messages; empty them to
+    switch it off. A settings file from before, where those
+    words were still empty, takes them once.
   - Every command gets an answer in the room. A !stump typed
     with no Hot Seat on used to get none, and looked broken;
     now it says why: "no Hot Seat is on right now. !stump and
@@ -1720,6 +1731,8 @@ message and the timer fills them in:
     {admin}       : the admin who typed a command
     {action}      : dotted or undotted
     {next}        : the person next in line
+    {next_text}   : "Bob is next in line." in It's your turn -
+                    nothing when nobody else is waiting
     {speaker}     : the person who was talking
 
 Each message on the page says when it is posted. The ones about
@@ -1729,6 +1742,9 @@ taking the mic out of turn are:
   - Dotted for jumping the line: case 2. {next} is who was next.
   - Dotted for talking over somebody: case 3 (and case 1 when
     the case 3 box is ticked). {speaker} is who was talking.
+
+It's your turn is posted once the mic is free, to the first
+person in line. {next} is who is after them.
 
 Reset messages puts every message back to its original words.
 
@@ -2182,6 +2198,14 @@ Settings > General:
   3) In the queue, but grabs the mic while somebody else is
      talking: left alone by default (just timed). Tick the box
      to have them dotted and the room told who they talked over.
+
+Whose turn it is: once the mic is free, the first person in line
+is told so in the room, with who is after them - "Ann, you're up
+- it's your turn to take the MIC! Bob is next in line." - once
+per person, also while Free mic is on, but not during a debate
+or a !pair (they decide who talks). When somebody takes the mic,
+"Bob has the mic" and "Alice is next in line for the MIC" follow
+as before (not while Free mic is on).
 
 Admins are never dotted for any of them, and anybody left alone
 is still timed and dotted if they go over their own limit. The

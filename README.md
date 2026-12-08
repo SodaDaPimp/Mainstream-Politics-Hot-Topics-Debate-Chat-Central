@@ -67,6 +67,12 @@ Added
     Commands has one switch for each: Off, On for admins only,
     or On for everybody in the room (the default). The news is
     read in the background, so the timer never waits on it.
+  - Window size (Settings > General > This window): 100% (the
+    default), 90%, 80%, 70% or 60%. The whole window shrinks
+    together - the banner, the words and the buttons - so it
+    takes up less of the screen. At 70% on a screen set to
+    150%, the window is 1470 x 1234 instead of 2100 x 1763.
+    Takes effect the next time the program starts.
 
 Changed
 
@@ -80,7 +86,8 @@ Changed
     still now: the moving debate scene, its two timers and desk
     signs, the January 6 crowds and the news ticker are gone.
     It is taller than the old banner, so the window is too
-    (1175 high at 100%, 1763 at 150%).
+    (1175 high at 100%, 1763 at 150%); Window size, on
+    Settings > General, makes the whole window smaller.
   - !ask answers whoever asked, in one short line: "Ann, your
     question is #2 in line." A question that isn't taken (too
     short, too long, all capitals, a link, or a second one from
@@ -176,7 +183,9 @@ New and changed
     gold letters with a dark outline, a 3-D shadow and a few
     drips. "SAY OUR NAMES" at the top of the mural is painted
     out. The banner stands still. It is taller than the old
-    one (the window is 1175 high at 100%, 1763 at 150%).
+    one (the window is 1175 high at 100%, 1763 at 150%), and
+    Window size (Settings > General) shrinks the whole window
+    to 90, 80, 70 or 60%.
     Under it: the MIC QUEUE on the left, ON THE MIC in the
     middle, and a sidebar with a button for every page - Start,
     Activity, Speakers, each Settings page (General, Timing,
@@ -1421,6 +1430,12 @@ if they go over their own time limit.
       they talked over.
 
 This window:
+
+  Window size   [default: 100%]
+      100%, 90%, 80%, 70% or 60%: how big the whole window is -
+      the banner, the words and the buttons shrink together.
+      100% is the full size for your screen's scaling. Takes
+      effect the next time the program starts.
 
   Keep this window on top of other windows   [default: Off]
 
